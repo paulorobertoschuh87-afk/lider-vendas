@@ -96,14 +96,29 @@ header{padding-top:16px}
 .card{display:flex;flex-direction:column;border:1px solid var(--border);background:var(--surface);
   border-radius:var(--radius);padding:12px;box-shadow:0 1px 3px rgba(60,32,0,.07)}
 .photo-btn{position:relative;display:block;width:100%;text-align:left;border-radius:8px}
-.photo{position:relative;overflow:hidden;border-radius:8px;background:var(--surface-alt)}
-.photo .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  object-position:center 45%;filter:saturate(1.08)}
-.photo .prod{position:relative;width:100%;height:100%;object-fit:contain;padding:10px;
+/* Fundo temático colorido atrás de cada produto recortado: a cena
+   (banheiro, lavanderia, cozinha…) preenche todo o quadro da foto e o
+   produto transparente fica por cima — sem quadrado branco. O degradê
+   de cada tema é só reserva, caso a imagem do fundo demore a pintar. */
+.photo{position:relative;overflow:hidden;border-radius:8px;isolation:isolate;
+  background:linear-gradient(160deg,#ffe3b3,#ffb35c)}
+.photo.theme-banheiro{background:linear-gradient(160deg,#a5f3fc,#38bdf8)}
+.photo.theme-lavanderia{background:linear-gradient(160deg,#bae6fd,#60a5fa)}
+.photo.theme-cozinha{background:linear-gradient(160deg,#fde68a,#fb923c)}
+.photo.theme-piso{background:linear-gradient(160deg,#fde68a,#f59e0b)}
+.photo.theme-quarto{background:linear-gradient(160deg,#fbcfe8,#f472b6)}
+.photo.theme-automotivo{background:linear-gradient(160deg,#93c5fd,#2563eb)}
+.photo.theme-area-limpeza{background:linear-gradient(160deg,#a7f3d0,#10b981)}
+.photo.theme-vidros{background:linear-gradient(160deg,#a5f3fc,#22d3ee)}
+.photo .bg{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;
+  object-fit:cover;object-position:center 45%;
+  filter:saturate(1.18) contrast(1.04)}
+.photo .prod{position:relative;z-index:1;display:block;width:100%;height:100%;
+  object-fit:contain;padding:10px;background:transparent;
   filter:saturate(1.1) contrast(1.03) drop-shadow(0 8px 8px rgba(0,0,0,.35))}
 @media(min-width:640px){.photo .prod{padding:12px}}
-.photo-card{height:128px}
-@media(min-width:640px){.photo-card{height:160px}}
+.photo-card{height:152px}
+@media(min-width:640px){.photo-card{height:176px}}
 .badge-out{position:absolute;top:8px;left:8px;border-radius:999px;background:var(--loss);
   color:#fff;padding:2px 10px;font-size:.78rem;font-weight:700}
 .cat-line{margin:10px 0 0;font-size:.72rem;font-weight:600;letter-spacing:.05em;
@@ -160,7 +175,7 @@ main.has-bar{padding-bottom:112px}
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 @media(min-width:640px){.sheet{max-width:32rem;border-radius:24px}}
 .sheet-head{position:relative}
-.photo-detail{height:256px;border-radius:0}
+.photo-detail{height:288px;border-radius:0}
 @media(min-width:640px){.photo-detail{height:320px}}
 .photo-detail .prod{padding:14px}
 .badge-out-lg{top:12px;left:12px;padding:4px 12px;font-size:.9rem}
@@ -480,8 +495,9 @@ var ICON_TRASH = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" st
 var ICON_WA = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.73-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28Z"/></svg>';
 
 function photoHTML(p, cls){
-  return '<div class="photo ' + cls + '">' +
-    '<img class="bg" src="' + FUNDOS[themeOf(p.name)] + '" alt="" aria-hidden="true" />' +
+  var theme = themeOf(p.name);
+  return '<div class="photo theme-' + theme + ' ' + cls + '">' +
+    '<img class="bg" src="' + FUNDOS[theme] + '" alt="" aria-hidden="true" decoding="sync" />' +
     '<img class="prod" src="' + FOTOS[p.img] + '" alt="' + esc(p.name) + '" />' +
     '</div>';
 }
