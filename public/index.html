@@ -817,8 +817,7 @@ document.getElementById("shareStore").addEventListener("click", function(){
   }
 });
 
-renderChips();
-renderGrid();
+document.getElementById("resultLine").textContent = "Carregando produtos…";
 renderCartChrome();
 // Produtos vêm da API do próprio app: preço/estoque alterados no painel
 // aparecem aqui na hora, sem republicar a loja.
@@ -827,7 +826,7 @@ fetch("/api/products").then(function(r){ return r.json(); }).then(function(data)
     return { id:p.id, img:p.img, code:p.code, name:p.name, price:p.salePriceCents,
              stock:p.stock, avail:p.stock > 0, desc:p.description || "" };
   });
-  renderGrid(); renderCartChrome();
+  renderChips(); renderGrid(); renderCartChrome();
 }).catch(function(){
   var g=document.getElementById("grid");
   if(g) g.innerHTML='<p style="padding:24px;text-align:center">Não consegui carregar os produtos agora. Recarregue a página.</p>';
