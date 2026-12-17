@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>Lider Vendas — Administrador</title>
+<style>
+:root{--bg:#fff6ec;--surface:#fff;--text:#201612;--dim:#6b5d54;--border:#f0dcc4;
+--accent:#ff8500;--accent-strong:#c2410c;--green:#15803d;--green-bg:#dcfce7;--red:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:44rem;margin:0 auto;padding:16px 12px 48px}
+header{background:#171310;color:#fff;border-radius:16px;padding:18px;margin-bottom:14px}
+header h1{margin:0;font-size:1.4rem}
+header h1 span{color:var(--accent)}
+header p{margin:6px 0 0;color:#e7ddd2;font-size:.95rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;
+padding:16px;margin-bottom:14px;box-shadow:0 6px 18px rgba(60,32,0,.08)}
+label{display:block;font-weight:600;margin:12px 0 6px}
+input,textarea,select{width:100%;font:inherit;padding:14px;border:1.5px solid var(--border);
+border-radius:12px;background:#fff}
+input:focus,textarea:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px}
+.btn{display:block;width:100%;padding:16px;background:var(--accent);color:#1a0d00;
+font-weight:800;font-size:1.05rem;margin-top:14px}
+.btn-green{background:var(--green);color:#fff}
+.btn-ghost{background:#fff;border:1.5px solid var(--border);color:var(--text);
+padding:12px;width:100%;font-weight:700;margin-top:10px}
+.msg{margin-top:12px;padding:12px;border-radius:12px;display:none;font-weight:600}
+.msg.ok{display:block;background:var(--green-bg);color:var(--green)}
+.msg.err{display:block;background:#fee2e2;color:var(--red)}
+.prod h3{margin:0 0 2px;font-size:1.05rem}
+.prod .code{color:var(--dim);font-size:.85rem}
+.field-row{margin-top:10px}
+.profit{margin-top:12px;padding:12px;border-radius:12px;background:#fff7ed;font-weight:700}
+.profit.neg{background:#fee2e2;color:var(--red)}
+.saved{display:none;margin-top:10px;color:var(--green);font-weight:800;font-size:1.05rem}
+.totals{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.totals div{background:#fff7ed;border-radius:12px;padding:12px}
+.totals b{display:block;font-size:1.15rem}
+.sale-row{display:flex;justify-content:space-between;gap:10px;align-items:center;
+padding:10px 0;border-bottom:1px solid var(--border)}
+.sale-row button{background:#fff;border:1.5px solid var(--border);padding:10px 14px;font-weight:700}
+h2{margin:4px 0 10px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Lider <span>Vendas</span> — Administrador</h1>
+    <p>Alterou preço ou estoque aqui, o cliente já vê na loja na hora.</p>
+  </header>
+
+  <section id="loginCard" class="card hidden">
+    <h2>Entrar no painel</h2>
+    <label for="password">Senha do administrador</label>
+    <input id="password" type="password" autocomplete="current-password" />
+    <button class="btn" id="loginBtn">Entrar</button>
+    <div class="msg" id="loginMsg"></div>
+  </section>
+
+  <main id="panel" class="hidden">
+    <section class="card">
+      <h2>Resumo do estoque</h2>
+      <div class="totals" id="totals"></div>
+      <button class="btn-ghost" id="logoutBtn">Sair do painel</button>
+    </section>
+
+    <section class="card">
+      <h2>Registrar venda</h2>
+      <label for="saleProduct">Produto</label>
+      <select id="saleProduct"></select>
+      <label for="saleQty">Quantidade</label>
+      <input id="saleQty" type="number" inputmode="numeric" min="1" value="1" />
+      <button class="btn btn-green" id="saleBtn">Registrar venda (baixa o estoque)</button>
+      <div class="msg" id="saleMsg"></div>
+      <h2 style="margin-top:20px">Últimas vendas</h2>
+      <div id="salesList"></div>
+    </section>
+
+    <label for="search">Buscar produto</label>
+    <input id="search" type="search" placeholder="Digite o nome do produto" />
+    <div id="products" style="margin-top:14px"></div>
+  </main>
+</div>
+
+<script>
+"use strict";
+var brl = new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
+function fmt(c){ return brl.format(c/100); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function parseMoney(v){
+  v = String(v).replace(/[^\d,.-]/g,"").replace(/\.(?=\d{3})/g,"").replace(",",".");
+  var n = parseFloat(v);
+  return isNaN(n) ? null : Math.round(n*100);
+}
+function moneyInput(c){ return (c/100).toFixed(2).replace(".",","); }
+var products = [];
+
+function showMsg(id, text, ok){
+  var el = document.getElementById(id);
+  el.textContent = text;
+  el.className = "msg " + (ok ? "ok" : "err");
+}
+
+async function api(path, opts){
+  var r = await fetch(path, Object.assign({headers:{"Content-Type":"application/json"}}, opts||{}));
+  var data = await r.json().catch(function(){ return {}; });
+  if (!r.ok) throw new Error(data.error || "Erro " + r.status);
+  return data;
+}
+
+async function loadPanel(){
+  var data = await api("/api/admin/products");
+  products = data.products;
+  document.getElementById("loginCard").classList.add("hidden");
+  document.getElementById("panel").classList.remove("hidden");
+  renderTotals(); renderSaleOptions(); renderProducts(); loadSales();
+}
+
+function renderTotals(){
+  var units=0, cost=0, sale=0, out=0;
+  products.forEach(function(p){
+    units += p.stock; cost += p.stock*p.costPriceCents; sale += p.stock*p.salePriceCents;
+    if (p.stock===0) out++;
+  });
+  document.getElementById("totals").innerHTML =
+    "<div>Unidades em estoque<b>"+units+"</b></div>" +
+    "<div>Produtos esgotados<b>"+out+"</b></div>" +
+    "<div>Valor a custo<b>"+fmt(cost)+"</b></div>" +
+    "<div>Valor a venda<b>"+fmt(sale)+"</b></div>" +
+    "<div>Lucro potencial<b>"+fmt(sale-cost)+"</b></div>" +
+    "<div>Produtos cadastrados<b>"+products.length+"</b></div>";
+}
+
+function renderSaleOptions(){
+  var sel = document.getElementById("saleProduct");
+  sel.innerHTML = products.map(function(p){
+    return '<option value="'+p.id+'">'+esc(p.name)+" — "+fmt(p.salePriceCents)+" (estoque "+p.stock+")</option>";
+  }).join("");
+}
+
+function profitText(p){
+  var lucro = p.salePriceCents - p.costPriceCents;
+  var margem = p.salePriceCents > 0 ? (lucro/p.salePriceCents*100) : 0;
+  return "Lucro por unidade: " + fmt(lucro) + " (" + margem.toFixed(1).replace(".",",") + "%)";
+}
+
+function renderProducts(){
+  var q = document.getElementById("search").value.toLowerCase();
+  var box = document.getElementById("products");
+  box.innerHTML = "";
+  products.filter(function(p){ return p.name.toLowerCase().indexOf(q) !== -1; })
+  .forEach(function(p){
+    var card = document.createElement("section");
+    card.className = "card prod";
+    card.innerHTML =
+      "<h3>"+esc(p.name)+"</h3>" +
+      '<div class="code">'+(p.code ? "CÓD "+esc(p.code)+" · " : "")+"Estoque atual: "+p.stock+" un.</div>" +
+      '<div class="field-row"><label>Preço de custo (R$)</label>' +
+      '<input data-f="cost" inputmode="decimal" value="'+moneyInput(p.costPriceCents)+'" /></div>' +
+      '<div class="field-row"><label>Preço de venda (R$)</label>' +
+      '<input data-f="sale" inputmode="decimal" value="'+moneyInput(p.salePriceCents)+'" /></div>' +
+      '<div class="field-row"><label>Estoque (unidades)</label>' +
+      '<input data-f="stock" type="number" inputmode="numeric" min="0" value="'+p.stock+'" /></div>' +
+      '<div class="field-row"><label>Descrição — para que serve</label>' +
+      '<textarea data-f="desc" rows="3">'+esc(p.description||"")+"</textarea></div>" +
+      '<div class="profit'+(p.salePriceCents < p.costPriceCents ? " neg" : "")+'">'+profitText(p)+"</div>" +
+      '<button class="btn">Salvar</button>' +
+      '<div class="saved">✓ Salvo! O cliente já vê o preço novo na loja.</div>';
+    var btn = card.querySelector("button");
+    btn.addEventListener("click", async function(){
+      var cost = parseMoney(card.querySelector('[data-f="cost"]').value);
+      var sale = parseMoney(card.querySelector('[data-f="sale"]').value);
+      var stock = parseInt(card.querySelector('[data-f="stock"]').value, 10);
+      if (cost === null || sale === null || isNaN(stock)) { alert("Confira os valores digitados."); return; }
+      btn.disabled = true; btn.textContent = "Salvando...";
+      try {
+        var data = await api("/api/admin/products/" + p.id, {
+          method: "PUT",
+          body: JSON.stringify({ costPriceCents: cost, salePriceCents: sale, stock: stock,
+            description: card.querySelector('[data-f="desc"]').value })
+        });
+        Object.assign(p, data.product);
+        renderTotals(); renderSaleOptions();
+        card.querySelector(".profit").textContent = profitText(p);
+        card.querySelector(".saved").style.display = "block";
+        setTimeout(function(){ card.querySelector(".saved").style.display = "none"; }, 4000);
+      } catch (e) { alert(e.message); }
+      btn.disabled = false; btn.textContent = "Salvar";
+    });
+    box.appendChild(card);
+  });
+}
+
+async function loadSales(){
+  var data = await api("/api/admin/sales");
+  var box = document.getElementById("salesList");
+  if (!data.sales.length) { box.innerHTML = "<p>Nenhuma venda registrada ainda.</p>"; return; }
+  box.innerHTML = "";
+  data.sales.forEach(function(s){
+    var row = document.createElement("div");
+    row.className = "sale-row";
+    var when = new Date(s.created_at).toLocaleString("pt-BR");
+    row.innerHTML = "<div><b>"+s.qty+"x "+esc(s.product_name)+"</b><br>"+fmt(s.total_cents)+" · "+when+"</div>";
+    var btn = document.createElement("button");
+    btn.textContent = "Desfazer";
+    btn.addEventListener("click", async function(){
+      if (!confirm("Desfazer esta venda? O estoque volta.")) return;
+      await api("/api/admin/sales/" + s.id, { method: "DELETE" });
+      var data2 = await api("/api/admin/products");
+      products = data2.products;
+      renderTotals(); renderSaleOptions(); renderProducts(); loadSales();
+    });
+    row.appendChild(btn);
+    box.appendChild(row);
+  });
+}
+
+document.getElementById("loginBtn").addEventListener("click", async function(){
+  try {
+    await api("/api/admin/login", { method: "POST",
+      body: JSON.stringify({ password: document.getElementById("password").value }) });
+    loadPanel();
+  } catch (e) { showMsg("loginMsg", e.message, false); }
+});
+document.getElementById("logoutBtn").addEventListener("click", async function(){
+  await api("/api/admin/logout", { method: "POST", body: "{}" });
+  location.reload();
+});
+document.getElementById("saleBtn").addEventListener("click", async function(){
+  try {
+    await api("/api/admin/sales", { method: "POST", body: JSON.stringify({
+      productId: Number(document.getElementById("saleProduct").value),
+      qty: Number(document.getElementById("saleQty").value) || 1 }) });
+    showMsg("saleMsg", "Venda registrada e estoque baixado!", true);
+    var data = await api("/api/admin/products");
+    products = data.products;
+    renderTotals(); renderSaleOptions(); renderProducts(); loadSales();
+  } catch (e) { showMsg("saleMsg", e.message, false); }
+});
+document.getElementById("search").addEventListener("input", renderProducts);
+
+loadPanel().catch(function(){
+  document.getElementById("loginCard").classList.remove("hidden");
+});
+</script>
+</body>
+</html>
