@@ -6,67 +6,173 @@
 <meta name="color-scheme" content="light" />
 <title>Lider Vendas — Administrador</title>
 <style>
-:root{--bg:#fff6ec;--surface:#fff;--text:#201612;--dim:#6b5d54;--border:#f0dcc4;
---accent:#ff8500;--accent-strong:#c2410c;--green:#15803d;--green-bg:#dcfce7;--red:#dc2626}
+:root{
+  color-scheme:light;
+  --bg:#fff6ec; --surface:#ffffff; --surface-alt:#ffedd5;
+  --text:#201612; --dim:#6b5d54; --border:#f0dcc4;
+  --accent:#ff8500; --accent-strong:#c2410c; --on-accent:#1a0d00;
+  --profit:#15803d; --profit-bg:#dcfce7;
+  --loss:#dc2626; --radius:14px;
+  --shadow:0 10px 30px rgba(60,32,0,.14);
+}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);
-font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:44rem;margin:0 auto;padding:16px 12px 48px}
-header{background:#171310;color:#fff;border-radius:16px;padding:18px;margin-bottom:14px}
-header h1{margin:0;font-size:1.4rem}
-header h1 span{color:var(--accent)}
-header p{margin:6px 0 0;color:#e7ddd2;font-size:.95rem}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;
-padding:16px;margin-bottom:14px;box-shadow:0 6px 18px rgba(60,32,0,.08)}
-label{display:block;font-weight:600;margin:12px 0 6px}
-input,textarea,select{width:100%;font:inherit;padding:14px;border:1.5px solid var(--border);
-border-radius:12px;background:#fff}
-input:focus,textarea:focus{outline:2px solid var(--accent);border-color:var(--accent)}
-button{font:inherit;cursor:pointer;border:0;border-radius:12px}
-.btn{display:block;width:100%;padding:16px;background:var(--accent);color:#1a0d00;
-font-weight:800;font-size:1.05rem;margin-top:14px}
-.btn-green{background:var(--green);color:#fff}
-.btn-ghost{background:#fff;border:1.5px solid var(--border);color:var(--text);
-padding:12px;width:100%;font-weight:700;margin-top:10px}
-.msg{margin-top:12px;padding:12px;border-radius:12px;display:none;font-weight:600}
-.msg.ok{display:block;background:var(--green-bg);color:var(--green)}
-.msg.err{display:block;background:#fee2e2;color:var(--red)}
-.prod h3{margin:0 0 2px;font-size:1.05rem}
-.prod .code{color:var(--dim);font-size:.85rem}
-.field-row{margin-top:10px}
-.profit{margin-top:12px;padding:12px;border-radius:12px;background:#fff7ed;font-weight:700}
-.profit.neg{background:#fee2e2;color:var(--red)}
-.saved{display:none;margin-top:10px;color:var(--green);font-weight:800;font-size:1.05rem}
-.totals{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.totals div{background:#fff7ed;border-radius:12px;padding:12px}
-.totals b{display:block;font-size:1.15rem}
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),0px)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:disabled{cursor:not-allowed;opacity:.6}
+a{color:var(--accent-strong)}
+.wrap{max-width:72rem;margin:0 auto;padding:0 12px 48px}
+@media(min-width:640px){.wrap{padding-left:20px;padding-right:20px}}
+
+/* Cabeçalho igual ao da loja */
+header{padding-top:16px}
+.header-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-align:left;min-height:44px}
+.brand img{width:46px;height:46px;object-fit:cover;border-radius:12px;display:block}
+.brand-name{display:block;font-size:1.125rem;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+.brand-name em{font-style:normal;color:var(--accent-strong)}
+.brand-sub{display:block;font-size:.78rem;color:var(--dim)}
+.store-btn{display:flex;align-items:center;gap:8px;border-radius:999px;
+  background:var(--surface);padding:10px 16px;font-weight:700;min-height:44px;
+  text-decoration:none;color:var(--text);box-shadow:0 1px 3px rgba(60,32,0,.10)}
+.intro{padding:20px 0 4px}
+.intro h1{margin:0;font-size:1.5rem;font-weight:800;letter-spacing:-.01em}
+.intro p{margin:4px 0 0;font-size:.92rem;color:var(--dim);line-height:1.5}
+
+/* Cards e campos grandes de celular */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:16px;margin-top:14px;box-shadow:0 1px 3px rgba(60,32,0,.07)}
+.card h2{margin:0 0 6px;font-size:1.15rem;font-weight:800}
+label{display:block;font-weight:700;margin:14px 0 6px;font-size:.95rem}
+input,textarea,select{width:100%;padding:14px;border:1.5px solid var(--border);
+  border-radius:12px;background:#fff;font-size:1.05rem;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--accent);outline:2px solid var(--accent)}
+textarea{line-height:1.5;resize:vertical}
+.btn{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;
+  border-radius:999px;background:var(--accent);color:var(--on-accent);
+  padding:14px 20px;font-weight:800;font-size:1.05rem;min-height:54px;margin-top:14px;
+  box-shadow:0 6px 18px rgba(255,133,0,.30)}
+.btn:hover{filter:brightness(1.04)}
+.btn-green{background:var(--profit);color:#fff;box-shadow:0 6px 18px rgba(21,128,61,.28)}
+.btn-ghost{background:var(--surface);border:1.5px solid var(--border);color:var(--text);
+  box-shadow:none;font-size:1rem;min-height:48px}
+.msg{margin-top:12px;padding:12px 14px;border-radius:12px;display:none;font-weight:700}
+.msg.ok{display:block;background:var(--profit-bg);color:var(--profit)}
+.msg.err{display:block;background:#fee2e2;color:var(--loss)}
+
+/* Resumo */
+.totals{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media(min-width:640px){.totals{grid-template-columns:repeat(3,1fr)}}
+.totals div{background:#fff7ed;border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--dim);font-size:.88rem;font-weight:600}
+.totals b{display:block;font-size:1.2rem;color:var(--text);margin-top:2px;font-variant-numeric:tabular-nums}
+.totals .hl b{color:var(--accent-strong)}
+
+/* Busca fixa igual à da loja */
+.toolbar{position:sticky;top:0;z-index:10;background:var(--bg);
+  margin:14px -12px 0;padding:8px 12px}
+@media(min-width:640px){.toolbar{margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}}
+.search{position:relative;display:block;margin:0}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--dim);pointer-events:none}
+.search input{border-radius:999px;border:1px solid var(--border);background:var(--surface);
+  padding:12px 44px;font-size:1rem;box-shadow:0 1px 3px rgba(60,32,0,.08)}
+.search input::placeholder{color:var(--dim)}
+.search input:focus{border-color:var(--accent);outline:none}
+.result-line{margin:4px 0 0;font-size:.9rem;color:var(--dim)}
+
+/* Grade e cards de produto com a foto bonita */
+.grid{list-style:none;margin:12px 0 0;padding:0;display:grid;
+  grid-template-columns:1fr;gap:14px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}}
+.prod{display:flex;flex-direction:column;border:1px solid var(--border);background:var(--surface);
+  border-radius:var(--radius);padding:12px;box-shadow:0 1px 3px rgba(60,32,0,.07);margin:0}
+.photo{position:relative;overflow:hidden;border-radius:8px;isolation:isolate;height:190px;
+  background:linear-gradient(160deg,#ffe3b3,#ffb35c)}
+.photo.theme-banheiro{background:linear-gradient(160deg,#a5f3fc,#38bdf8)}
+.photo.theme-lavanderia{background:linear-gradient(160deg,#bae6fd,#60a5fa)}
+.photo.theme-cozinha{background:linear-gradient(160deg,#fde68a,#fb923c)}
+.photo.theme-piso{background:linear-gradient(160deg,#fde68a,#f59e0b)}
+.photo.theme-quarto{background:linear-gradient(160deg,#fbcfe8,#f472b6)}
+.photo.theme-automotivo{background:linear-gradient(160deg,#93c5fd,#2563eb)}
+.photo.theme-area-limpeza{background:linear-gradient(160deg,#a7f3d0,#10b981)}
+.photo.theme-vidros{background:linear-gradient(160deg,#a5f3fc,#22d3ee)}
+.photo .bg{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;
+  object-fit:cover;object-position:center 45%;filter:saturate(1.18) contrast(1.04)}
+.photo .prod-img{position:relative;z-index:1;display:block;width:100%;height:100%;
+  object-fit:contain;padding:12px;background:transparent;
+  filter:saturate(1.1) contrast(1.03) drop-shadow(0 8px 8px rgba(0,0,0,.35))}
+.badge-out{position:absolute;top:8px;left:8px;z-index:2;border-radius:999px;background:var(--loss);
+  color:#fff;padding:2px 10px;font-size:.78rem;font-weight:700}
+.cat-line{margin:10px 0 0;font-size:.72rem;font-weight:600;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--dim)}
+.prod h3{margin:2px 0 0;font-size:1.05rem;font-weight:700;line-height:1.35}
+.price-now{margin:4px 0 0;font-size:1.15rem;font-weight:800;color:var(--accent-strong);
+  font-variant-numeric:tabular-nums}
+.price-now small{font-size:.82rem;color:var(--dim);font-weight:600}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fields label{margin-top:12px}
+.stock-row{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;align-items:stretch}
+.stock-row button{border-radius:12px;background:var(--surface-alt);color:var(--accent-strong);
+  font-size:1.4rem;font-weight:800;min-height:52px}
+.stock-row input{text-align:center;font-weight:800}
+.profit{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--profit-bg);
+  color:var(--profit);font-weight:800;font-variant-numeric:tabular-nums}
+.profit.neg{background:#fee2e2;color:var(--loss)}
+.saved{display:none;margin-top:12px;padding:12px 14px;border-radius:12px;
+  background:var(--profit-bg);color:var(--profit);font-weight:800;font-size:1.02rem;text-align:center}
+.empty{padding:48px 0;text-align:center;color:var(--dim)}
+.empty b{display:block;color:var(--text);font-size:1.05rem;margin-bottom:6px}
+
+/* Vendas */
 .sale-row{display:flex;justify-content:space-between;gap:10px;align-items:center;
-padding:10px 0;border-bottom:1px solid var(--border)}
-.sale-row button{background:#fff;border:1.5px solid var(--border);padding:10px 14px;font-weight:700}
-h2{margin:4px 0 10px}
-.hidden{display:none}
+  padding:12px 0;border-bottom:1px solid var(--border)}
+.sale-row:last-child{border-bottom:0}
+.sale-row .when{color:var(--dim);font-size:.88rem}
+.sale-row button{border:1.5px solid var(--border);background:var(--surface);
+  border-radius:999px;padding:10px 16px;font-weight:700;min-height:44px;flex:none}
+footer{margin-top:40px;border-top:1px solid var(--border);padding:16px 0 8px;
+  text-align:center;font-size:.92rem;color:var(--dim)}
+footer .fname{font-weight:800;color:var(--text)}
+footer p{margin:2px 0}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>Lider <span>Vendas</span> — Administrador</h1>
-    <p>Alterou preço ou estoque aqui, o cliente já vê na loja na hora.</p>
+    <div class="header-row">
+      <div class="brand">
+        <img src="data:image/webp;base64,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" alt="Lider Vendas" />
+        <span>
+          <span class="brand-name">Lider <em>Vendas</em></span>
+          <span class="brand-sub">Limpeza e automotivo</span>
+        </span>
+      </div>
+      <a class="store-btn" href="/" target="_blank" rel="noopener">Ver loja</a>
+    </div>
+    <section class="intro">
+      <h1>Meu painel da loja</h1>
+      <p>Alterou preço ou estoque aqui e tocou em Salvar, o cliente já vê na loja na hora.</p>
+    </section>
   </header>
 
-  <section id="loginCard" class="card hidden">
+  <section id="loginCard" class="card" hidden>
     <h2>Entrar no painel</h2>
     <label for="password">Senha do administrador</label>
     <input id="password" type="password" autocomplete="current-password" />
-    <button class="btn" id="loginBtn">Entrar</button>
-    <div class="msg" id="loginMsg"></div>
+    <button class="btn" id="loginBtn" type="button">Entrar</button>
+    <div class="msg" id="loginMsg" role="status"></div>
   </section>
 
-  <main id="panel" class="hidden">
+  <main id="panel" hidden>
     <section class="card">
       <h2>Resumo do estoque</h2>
       <div class="totals" id="totals"></div>
-      <button class="btn-ghost" id="logoutBtn">Sair do painel</button>
+      <button class="btn btn-ghost" id="logoutBtn" type="button">Sair do painel</button>
     </section>
 
     <section class="card">
@@ -75,22 +181,38 @@ h2{margin:4px 0 10px}
       <select id="saleProduct"></select>
       <label for="saleQty">Quantidade</label>
       <input id="saleQty" type="number" inputmode="numeric" min="1" value="1" />
-      <button class="btn btn-green" id="saleBtn">Registrar venda (baixa o estoque)</button>
-      <div class="msg" id="saleMsg"></div>
-      <h2 style="margin-top:20px">Últimas vendas</h2>
+      <button class="btn btn-green" id="saleBtn" type="button">Registrar venda (baixa o estoque)</button>
+      <div class="msg" id="saleMsg" role="status"></div>
+      <h2 style="margin-top:22px">Últimas vendas</h2>
       <div id="salesList"></div>
     </section>
 
-    <label for="search">Buscar produto</label>
-    <input id="search" type="search" placeholder="Digite o nome do produto" />
-    <div id="products" style="margin-top:14px"></div>
+    <div class="toolbar">
+      <label class="search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="search" type="search" placeholder="Buscar produto…" aria-label="Buscar produto por nome ou código" />
+      </label>
+      <p class="result-line" id="resultLine" role="status"></p>
+    </div>
+    <div class="grid" id="products"></div>
+    <div class="empty" id="empty" hidden>
+      <b>Nenhum produto encontrado</b>
+      Tente outro nome ou código.
+    </div>
   </main>
+
+  <footer>
+    <p class="fname">Lider Vendas</p>
+    <p>Pedidos pelo WhatsApp <a href="https://wa.me/5551997254096" target="_blank" rel="noopener">(51) 99725-4096</a></p>
+  </footer>
 </div>
 
+<script src="/fotos.js"></script>
 <script>
 "use strict";
 var brl = new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
 function fmt(c){ return brl.format(c/100); }
+function normalize(s){ return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function parseMoney(v){
   v = String(v).replace(/[^\d,.-]/g,"").replace(/\.(?=\d{3})/g,"").replace(",",".");
@@ -99,6 +221,38 @@ function parseMoney(v){
 }
 function moneyInput(c){ return (c/100).toFixed(2).replace(".",","); }
 var products = [];
+
+// Mesma regra de fundo temático e categoria da vitrine (index.html).
+function themeOf(name){
+  var n = normalize(name);
+  if (/(pneu|painel|automotivo)/.test(n)) return "automotivo";
+  if (/(aromatizante|lencois|neutralizador)/.test(n)) return "quarto";
+  if (/(amaciante|lava roupa|sabao liquido|alvejante|tira manchas|percarbonato|condicionador|oxigenio ativo|quimiox)/.test(n)) return "lavanderia";
+  if (/(detergente|desengordurante)/.test(n)) return "cozinha";
+  if (/(porcelanato|aluminio|sabonete)/.test(n)) return "banheiro";
+  if (/vidros/.test(n)) return "vidros";
+  if (/(cloro|hipoclorito|agua sanitaria)/.test(n)) return "area-limpeza";
+  return "piso";
+}
+function categoryOf(name){
+  var n = normalize(name);
+  if (/(pneu|painel|automotivo)/.test(n)) return "Automotivo";
+  if (/(amaciante|lava roupa|sabao liquido|alvejante|tira manchas|percarbonato|lencois|condicionador)/.test(n)) return "Lavanderia";
+  if (/desinfetante/.test(n)) return "Desinfetantes";
+  if (/(agua sanitaria|cloro|hipoclorito|detergente|desengordurante)/.test(n)) return "Limpeza geral";
+  if (/(perfumado|aromatizante|neutralizador|sabonete)/.test(n)) return "Perfumados";
+  return "Limpeza geral";
+}
+function photoHTML(p){
+  var theme = themeOf(p.name);
+  var bg = (typeof FUNDOS !== "undefined" && FUNDOS[theme]) || "";
+  var foto = (typeof FOTOS !== "undefined" && FOTOS[p.img]) || "";
+  return '<div class="photo theme-' + theme + '">' +
+    (bg ? '<img class="bg" src="' + bg + '" alt="" aria-hidden="true" loading="lazy" decoding="async" />' : "") +
+    (foto ? '<img class="prod-img" src="' + foto + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async" />' : "") +
+    (p.stock === 0 ? '<span class="badge-out">Esgotado</span>' : "") +
+    "</div>";
+}
 
 function showMsg(id, text, ok){
   var el = document.getElementById(id);
@@ -116,8 +270,8 @@ async function api(path, opts){
 async function loadPanel(){
   var data = await api("/api/admin/products");
   products = data.products;
-  document.getElementById("loginCard").classList.add("hidden");
-  document.getElementById("panel").classList.remove("hidden");
+  document.getElementById("loginCard").hidden = true;
+  document.getElementById("panel").hidden = false;
   renderTotals(); renderSaleOptions(); renderProducts(); loadSales();
 }
 
@@ -132,7 +286,7 @@ function renderTotals(){
     "<div>Produtos esgotados<b>"+out+"</b></div>" +
     "<div>Valor a custo<b>"+fmt(cost)+"</b></div>" +
     "<div>Valor a venda<b>"+fmt(sale)+"</b></div>" +
-    "<div>Lucro potencial<b>"+fmt(sale-cost)+"</b></div>" +
+    '<div class="hl">Lucro potencial<b>'+fmt(sale-cost)+"</b></div>" +
     "<div>Produtos cadastrados<b>"+products.length+"</b></div>";
 }
 
@@ -143,39 +297,75 @@ function renderSaleOptions(){
   }).join("");
 }
 
-function profitText(p){
-  var lucro = p.salePriceCents - p.costPriceCents;
-  var margem = p.salePriceCents > 0 ? (lucro/p.salePriceCents*100) : 0;
+function profitText(cost, sale){
+  var lucro = sale - cost;
+  var margem = sale > 0 ? (lucro/sale*100) : 0;
   return "Lucro por unidade: " + fmt(lucro) + " (" + margem.toFixed(1).replace(".",",") + "%)";
 }
 
 function renderProducts(){
-  var q = document.getElementById("search").value.toLowerCase();
+  var q = normalize(document.getElementById("search").value.trim());
   var box = document.getElementById("products");
+  var list = products.filter(function(p){
+    return !q || normalize(p.name).indexOf(q) !== -1 ||
+      (p.code && String(p.code).indexOf(q) !== -1);
+  });
+  document.getElementById("resultLine").textContent =
+    list.length + (list.length === 1 ? " produto" : " produtos");
+  document.getElementById("empty").hidden = list.length !== 0;
   box.innerHTML = "";
-  products.filter(function(p){ return p.name.toLowerCase().indexOf(q) !== -1; })
-  .forEach(function(p){
+  list.forEach(function(p){
     var card = document.createElement("section");
-    card.className = "card prod";
+    card.className = "prod";
     card.innerHTML =
+      photoHTML(p) +
+      '<p class="cat-line">'+esc(categoryOf(p.name))+(p.code ? " · CÓD "+esc(p.code) : "")+"</p>" +
       "<h3>"+esc(p.name)+"</h3>" +
-      '<div class="code">'+(p.code ? "CÓD "+esc(p.code)+" · " : "")+"Estoque atual: "+p.stock+" un.</div>" +
-      '<div class="field-row"><label>Preço de custo (R$)</label>' +
-      '<input data-f="cost" inputmode="decimal" value="'+moneyInput(p.costPriceCents)+'" /></div>' +
-      '<div class="field-row"><label>Preço de venda (R$)</label>' +
-      '<input data-f="sale" inputmode="decimal" value="'+moneyInput(p.salePriceCents)+'" /></div>' +
-      '<div class="field-row"><label>Estoque (unidades)</label>' +
-      '<input data-f="stock" type="number" inputmode="numeric" min="0" value="'+p.stock+'" /></div>' +
-      '<div class="field-row"><label>Descrição — para que serve</label>' +
-      '<textarea data-f="desc" rows="3">'+esc(p.description||"")+"</textarea></div>" +
-      '<div class="profit'+(p.salePriceCents < p.costPriceCents ? " neg" : "")+'">'+profitText(p)+"</div>" +
-      '<button class="btn">Salvar</button>' +
+      '<p class="price-now">'+fmt(p.salePriceCents)+' <small>· estoque '+p.stock+" un.</small></p>" +
+      '<div class="fields">' +
+        '<div><label>Preço de custo (R$)</label>' +
+        '<input data-f="cost" inputmode="decimal" value="'+moneyInput(p.costPriceCents)+'" /></div>' +
+        '<div><label>Preço de venda (R$)</label>' +
+        '<input data-f="sale" inputmode="decimal" value="'+moneyInput(p.salePriceCents)+'" /></div>' +
+      "</div>" +
+      "<label>Estoque (unidades)</label>" +
+      '<div class="stock-row">' +
+        '<button type="button" data-step="-1" aria-label="Diminuir estoque">−</button>' +
+        '<input data-f="stock" type="number" inputmode="numeric" min="0" value="'+p.stock+'" />' +
+        '<button type="button" data-step="1" aria-label="Aumentar estoque">+</button>' +
+      "</div>" +
+      "<label>Descrição — para que serve</label>" +
+      '<textarea data-f="desc" rows="3">'+esc(p.description||"")+"</textarea>" +
+      '<div class="profit'+(p.salePriceCents < p.costPriceCents ? " neg" : "")+'">'+
+        profitText(p.costPriceCents, p.salePriceCents)+"</div>" +
+      '<button class="btn" type="button">Salvar</button>' +
       '<div class="saved">✓ Salvo! O cliente já vê o preço novo na loja.</div>';
-    var btn = card.querySelector("button");
+
+    var costEl = card.querySelector('[data-f="cost"]');
+    var saleEl = card.querySelector('[data-f="sale"]');
+    var stockEl = card.querySelector('[data-f="stock"]');
+    var profitEl = card.querySelector(".profit");
+    function refreshProfit(){
+      var cost = parseMoney(costEl.value), sale = parseMoney(saleEl.value);
+      if (cost === null || sale === null) return;
+      profitEl.textContent = profitText(cost, sale);
+      profitEl.className = "profit" + (sale < cost ? " neg" : "");
+    }
+    costEl.addEventListener("input", refreshProfit);
+    saleEl.addEventListener("input", refreshProfit);
+    card.querySelectorAll("[data-step]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var v = parseInt(stockEl.value, 10);
+        if (isNaN(v)) v = 0;
+        stockEl.value = Math.max(0, v + Number(b.getAttribute("data-step")));
+      });
+    });
+
+    var btn = card.querySelector(".btn");
     btn.addEventListener("click", async function(){
-      var cost = parseMoney(card.querySelector('[data-f="cost"]').value);
-      var sale = parseMoney(card.querySelector('[data-f="sale"]').value);
-      var stock = parseInt(card.querySelector('[data-f="stock"]').value, 10);
+      var cost = parseMoney(costEl.value);
+      var sale = parseMoney(saleEl.value);
+      var stock = parseInt(stockEl.value, 10);
       if (cost === null || sale === null || isNaN(stock)) { alert("Confira os valores digitados."); return; }
       btn.disabled = true; btn.textContent = "Salvando...";
       try {
@@ -186,9 +376,12 @@ function renderProducts(){
         });
         Object.assign(p, data.product);
         renderTotals(); renderSaleOptions();
-        card.querySelector(".profit").textContent = profitText(p);
-        card.querySelector(".saved").style.display = "block";
-        setTimeout(function(){ card.querySelector(".saved").style.display = "none"; }, 4000);
+        card.querySelector(".price-now").innerHTML =
+          fmt(p.salePriceCents) + " <small>· estoque " + p.stock + " un.</small>";
+        refreshProfit();
+        var saved = card.querySelector(".saved");
+        saved.style.display = "block";
+        setTimeout(function(){ saved.style.display = "none"; }, 4000);
       } catch (e) { alert(e.message); }
       btn.disabled = false; btn.textContent = "Salvar";
     });
@@ -205,8 +398,10 @@ async function loadSales(){
     var row = document.createElement("div");
     row.className = "sale-row";
     var when = new Date(s.created_at).toLocaleString("pt-BR");
-    row.innerHTML = "<div><b>"+s.qty+"x "+esc(s.product_name)+"</b><br>"+fmt(s.total_cents)+" · "+when+"</div>";
+    row.innerHTML = "<div><b>"+s.qty+"x "+esc(s.product_name)+"</b><br>"+fmt(s.total_cents)+
+      ' · <span class="when">'+when+"</span></div>";
     var btn = document.createElement("button");
+    btn.type = "button";
     btn.textContent = "Desfazer";
     btn.addEventListener("click", async function(){
       if (!confirm("Desfazer esta venda? O estoque volta.")) return;
@@ -227,6 +422,9 @@ document.getElementById("loginBtn").addEventListener("click", async function(){
     loadPanel();
   } catch (e) { showMsg("loginMsg", e.message, false); }
 });
+document.getElementById("password").addEventListener("keydown", function(e){
+  if (e.key === "Enter") document.getElementById("loginBtn").click();
+});
 document.getElementById("logoutBtn").addEventListener("click", async function(){
   await api("/api/admin/logout", { method: "POST", body: "{}" });
   location.reload();
@@ -245,7 +443,7 @@ document.getElementById("saleBtn").addEventListener("click", async function(){
 document.getElementById("search").addEventListener("input", renderProducts);
 
 loadPanel().catch(function(){
-  document.getElementById("loginCard").classList.remove("hidden");
+  document.getElementById("loginCard").hidden = false;
 });
 </script>
 </body>
