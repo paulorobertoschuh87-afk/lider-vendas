@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lider Vendas — Produtos de limpeza e automotivos</title>
+<meta name="description" content="Lider Vendas: produtos de limpeza e automotivos com qualidade e preço justo. Veja o catálogo e faça seu pedido pelo WhatsApp.">
+<meta property="og:title" content="Lider Vendas">
+<meta property="og:description" content="Produtos de limpeza e automotivos com qualidade e preço justo. Faça seu pedido pelo WhatsApp!">
+<meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--laranja:#ff7a00;--preto:#141414;--verde:#25d366}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#fff7ec,#fffdf8 40%,#fdf3e3);color:#222;min-height:100vh}
+header{background:var(--preto);color:#fff;padding:18px 16px 14px;text-align:center;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+header h1{font-size:30px;letter-spacing:.5px}
+header h1 span{color:var(--laranja)}
+header p{color:#ffd9b3;font-size:14px;margin-top:2px}
+.share-btn{margin-top:12px;background:var(--verde);color:#fff;border:0;border-radius:999px;padding:11px 22px;font-size:16px;font-weight:700;cursor:pointer;width:100%;max-width:420px}
+.share-btn:active{transform:scale(.98)}
+.toolbar{max-width:1100px;margin:14px auto 0;padding:0 12px}
+.search{width:100%;padding:13px 16px;border:2px solid #ffd0a3;border-radius:14px;font-size:16px;background:#fff;outline:none}
+.search:focus{border-color:var(--laranja)}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:0 0 auto;border:2px solid #ffd0a3;background:#fff;color:#7a4400;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer}
+.cat.active{background:var(--laranja);border-color:var(--laranja);color:#fff}
+.grid{max-width:1100px;margin:10px auto 110px;padding:0 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+@media(max-width:480px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(180,100,0,.12);display:flex;flex-direction:column;cursor:pointer}
+.card .ph{position:relative;aspect-ratio:1/1;background:#fff3e2}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card .fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;font-weight:700;color:#fff;font-size:15px}
+.badge-out{position:absolute;top:8px;left:8px;background:#c62828;color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.badge-low{position:absolute;top:8px;left:8px;background:#ef6c00;color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.card .info{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .name{font-size:14px;font-weight:600;line-height:1.3;flex:1}
+.card .price{font-size:19px;font-weight:800;color:var(--laranja)}
+.add-btn{background:var(--preto);color:#fff;border:0;border-radius:10px;padding:10px;font-size:14px;font-weight:700;cursor:pointer}
+.add-btn:disabled{background:#ccc;cursor:default}
+.qty-row{display:flex;align-items:center;justify-content:space-between;background:#fff3e2;border-radius:10px;padding:4px}
+.qty-row button{width:38px;height:36px;border:0;border-radius:8px;background:var(--laranja);color:#fff;font-size:20px;font-weight:800;cursor:pointer}
+.qty-row b{font-size:16px}
+.empty{grid-column:1/-1;text-align:center;padding:40px 10px;color:#888;font-size:16px}
+.cart-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;box-shadow:0 -3px 14px rgba(0,0,0,.18);padding:12px 16px;display:none}
+.cart-bar.show{display:block}
+.cart-bar .inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.cart-bar .total{flex:1;font-size:15px}
+.cart-bar .total b{font-size:20px;color:var(--laranja)}
+.cart-open{background:var(--verde);color:#fff;border:0;border-radius:12px;padding:14px 20px;font-size:16px;font-weight:800;cursor:pointer}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40;display:none;align-items:flex-end;justify-content:center}
+.overlay.show{display:flex}
+.sheet{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow-y:auto;border-radius:20px 20px 0 0;padding:18px;position:relative}
+@media(min-width:640px){.overlay{align-items:center}.sheet{border-radius:20px}}
+.sheet .close{position:absolute;top:10px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:#eee;font-size:18px;cursor:pointer;z-index:2}
+.sheet img.big{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;background:#fff3e2}
+.sheet h2{font-size:21px;margin:14px 0 6px}
+.sheet .price{font-size:26px;font-weight:800;color:var(--laranja)}
+.sheet .stock{color:#2e7d32;font-weight:600;margin:4px 0}
+.sheet .stock.out{color:#c62828}
+.sheet .desc{color:#444;line-height:1.55;margin:10px 0 16px;font-size:15px}
+.sheet .add-btn{width:100%;padding:14px;font-size:16px}
+.cart-item{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #f0e2d0}
+.cart-item img{width:56px;height:56px;object-fit:cover;border-radius:10px;background:#fff3e2}
+.cart-item .ci-info{flex:1}
+.cart-item .ci-name{font-size:14px;font-weight:600}
+.cart-item .ci-price{color:var(--laranja);font-weight:700}
+.cart-item .qty-row{width:118px}
+.cart-total{display:flex;justify-content:space-between;font-size:19px;font-weight:800;padding:16px 0}
+.whats-btn{width:100%;background:var(--verde);color:#fff;border:0;border-radius:12px;padding:16px;font-size:17px;font-weight:800;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--preto);color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+footer{text-align:center;color:#999;font-size:13px;padding:0 16px 130px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Lider <span>Vendas</span></h1>
+  <p>Produtos de limpeza e automotivos • qualidade e preço justo</p>
+  <button class="share-btn" id="shareBtn">📲 Compartilhar loja com clientes</button>
+</header>
+
+<div class="toolbar">
+  <input class="search" id="search" type="search" placeholder="🔎 Buscar produto... (ex.: amaciante, desinfetante)">
+  <div class="cats" id="cats"></div>
+</div>
+
+<main class="grid" id="grid"></main>
+<footer>Lider Vendas • Montenegro/RS<br>Pedidos pelo WhatsApp: (51) 99725-4096</footer>
+
+<div class="cart-bar" id="cartBar">
+  <div class="inner">
+    <div class="total"><span id="cartCount"></span><br><b id="cartTotal"></b></div>
+    <button class="cart-open" id="cartOpen">Ver pedido 🛒</button>
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="sheet" id="sheet"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const PRODUCTS = [{"id": 1, "name": "Limpa Porcelanato Quimiprol", "price": 1690, "stock": 4, "desc": "Perfeito para cuidar do porcelanato da casa no dia a dia, ele ajuda a limpar o piso e a deixar o ambiente com aquela sensação de casa bem cuidada. É uma opção prática para a limpeza de rotina de salas, quartos e corredores. Passe aqui na loja e garanta o seu para manter seu piso sempre limpinho.", "cat": "Limpeza da casa", "img": "assets/produtos/1.webp"}, {"id": 2, "name": "QuimiProl Oxigênio Ativo 1L", "price": 1990, "stock": 9, "desc": "Limpador com oxigênio ativo em spray de 1 litro, prático para a limpeza do dia a dia de pisos, azulejos e outras superfícies laváveis da cozinha e do banheiro. Ele ajuda a soltar a sujeira e deixa o ambiente com aquela sensação boa de casa limpa. Use seguindo as instruções do rótulo.", "cat": "Limpeza da casa", "img": "assets/produtos/2.webp"}, {"id": 3, "name": "Detergente Maçã 2L Quimiprol", "price": 990, "stock": 2, "desc": "Serve para lavar louças, panelas e talheres no dia a dia, ajudando a limpar a sujeira e deixando a cozinha com um cheirinho agradável. Tem fragrância de maçã e vem em embalagem de 2L, boa para quem usa bastante em casa. É uma opção prática para manter a pia em ordem sem complicação.", "cat": "Limpeza da casa", "img": "assets/produtos/3.webp"}, {"id": 4, "name": "Preteador de Pneus QuimiProl 500ml", "price": 2090, "stock": 6, "desc": "Ideal para dar aquele acabamento no carro depois da lavagem, ele ajuda a deixar os pneus mais pretinhos e com brilho, com aspecto de renovado. É só aplicar nos pneus conforme as instruções do rótulo e pronto: visual mais bonito e cuidado para o seu veículo. Garrafa de 500ml, prática para ter em casa ou na garagem.", "cat": "Automotivo", "img": "assets/produtos/4.webp"}, {"id": 5, "name": "Gel para Painel QuimiProl 500g", "price": 2390, "stock": 5, "desc": "Perfeito para cuidar do painel do carro e deixar o interior com um visual mais caprichado. Este gel de 500g ajuda a dar brilho e manter o painel com aspecto bem cuidado no dia a dia. Aplique seguindo as orientações do rótulo e deixe seu carro pronto para rodar.", "cat": "Automotivo", "img": "assets/produtos/5.webp"}, {"id": 6, "name": "Detergente Colorado 2L Quimiprol", "price": 1090, "stock": 5, "desc": "Detergente clorado de 2L para a limpeza pesada, indicado para sanitários, roupas brancas e limpeza em geral da casa. Ajuda a limpar as sujeiras do dia a dia e é prático para ter sempre à mão na rotina. Por ser um produto forte, use seguindo as instruções do rótulo.", "cat": "Limpeza da casa", "img": "assets/produtos/6.webp"}, {"id": 7, "name": "Cloro Líquido 2L Quimiprol", "price": 1090, "stock": 5, "desc": "Cloro líquido de 2L para a limpeza pesada do dia a dia, indicado para ajudar a limpar pisos, banheiros e áreas externas da casa. É uma opção prática para quem precisa de um produto forte na faxina e quer manter os ambientes limpos. Use com cuidado e siga sempre as instruções do rótulo.", "cat": "Limpeza da casa", "img": "assets/produtos/7.webp"}, {"id": 8, "name": "Multiuso Capim Limão 5L Quimiprol", "price": 2190, "stock": 1, "desc": "Ideal para a limpeza do dia a dia, ajuda a limpar pisos, bancadas e outras superfícies laváveis, deixando um cheirinho de capim-limão. Vem em galão de 5 litros, ótimo para quem quer praticidade em casa ou no trabalho. Passe aqui e garanta o seu para facilitar a faxina!", "cat": "Limpeza da casa", "img": "assets/produtos/8.webp"}, {"id": 9, "name": "Desinfetante Eucalipto 5L Quimiprol", "price": 1690, "stock": 1, "desc": "Perfeito para a limpeza do dia a dia, ajuda a deixar pisos e superfícies laváveis limpos e com cheirinho de eucalipto. O galão de 5 litros é prático para a casa ou para o comércio, para você não ficar sem produto toda hora. Use seguindo as instruções do rótulo e deixe o ambiente limpo e perfumado.", "cat": "Limpeza da casa", "img": "assets/produtos/9.webp"}, {"id": 10, "name": "Desinfetante Lavanda 5L Quimiprol", "price": 1690, "stock": 0, "desc": "Ideal para a limpeza do dia a dia, ajuda a deixar pisos, banheiro e outros cantinhos da casa limpos e com aquele cheirinho gostoso de lavanda. O galão de 5L é bem prático para quem usa com frequência e gosta de manter tudo perfumado.", "cat": "Limpeza da casa", "img": "assets/produtos/10.webp"}, {"id": 11, "name": "Desinfetante Citrus 5L Quimiprol", "price": 1690, "stock": 1, "desc": "Para deixar a casa limpa e com aquele cheirinho cítrico, é uma boa escolha para pisos, banheiros e outros cantinhos do dia a dia. O galão de 5 litros é prático e ajuda você a manter a limpeza sempre em dia, sem complicação.", "cat": "Limpeza da casa", "img": "assets/produtos/11.webp"}, {"id": 12, "name": "Desinfetante Perfumado Pinho 5L", "price": 1690, "stock": 1, "desc": "Serve para limpar pisos e outras superfícies laváveis, deixando a casa com aquele cheirinho gostoso de pinho. É uma boa opção para a faxina do dia a dia em casa ou no comércio. O galão de 5 litros é prático de guardar e ajuda a manter o ambiente limpo e perfumado.", "cat": "Limpeza da casa", "img": "assets/produtos/12.webp"}, {"id": 13, "name": "Desinfetante Citronela 5L Quimiprol", "price": 1690, "stock": 0, "desc": "Para limpar e perfumar a casa no dia a dia, é uma boa escolha para pisos, banheiros e área de serviço, deixando aquele cheirinho de citronela no ambiente. Vem em galão de 5 litros, prático para quem faz limpeza com frequência.", "cat": "Limpeza da casa", "img": "assets/produtos/13.webp"}, {"id": 14, "name": "Limpador Perfumado Talco 5L Quimiprol", "price": 1990, "stock": 1, "desc": "Ideal para a limpeza do dia a dia, ajuda a deixar pisos e superfícies laváveis limpos e com cheirinho de talco. Vem em galão de 5 litros, ótimo para quem quer praticidade em casa ou no trabalho. Passe aqui na loja e garanta o seu!", "cat": "Limpeza da casa", "img": "assets/produtos/14.webp"}, {"id": 15, "name": "Limpador Perfumado Bamboo 5L Quimiprol", "price": 1990, "stock": 1, "desc": "Ótimo para a faxina do dia a dia, ele ajuda a limpar os pisos e deixa um cheirinho agradável de bamboo pela casa. É daqueles que a gente usa e já sente o ambiente mais gostoso. E vem em galão de 5 litros, bem prático para quem usa com frequência.", "cat": "Limpeza da casa", "img": "assets/produtos/15.webp"}, {"id": 16, "name": "Limpador Perfumado Frutas Vermelhas 5L Quimiprol", "price": 1990, "stock": 2, "desc": "Para limpar pisos e superfícies laváveis no dia a dia, deixando o ambiente com um perfume agradável de frutas vermelhas. O galão de 5L é prático para quem faz limpeza com frequência, em casa ou no comércio. É só usar na rotina e manter tudo limpo e cheiroso.", "cat": "Limpeza da casa", "img": "assets/produtos/16.webp"}, {"id": 17, "name": "Cravo & Canela Condicionador 5L", "price": 1990, "stock": 0, "desc": "Para limpar e perfumar a casa no dia a dia, deixando um cheirinho marcante de cravo e canela no ambiente. O galão de 5L é prático para a limpeza de pisos e outras superfícies laváveis, ajudando a manter tudo limpo e cheiroso sem complicação.", "cat": "Limpeza da casa", "img": "assets/produtos/17.webp"}, {"id": 18, "name": "Limpador de Alumínio 5 Litros Quimiprol", "price": 3190, "stock": 1, "desc": "Ideal para limpar panelas, formas e utensílios de alumínio, ajudando a remover a sujeira do dia a dia e deixar as peças com mais brilho. Galão de 5 litros da Quimiprol, prático para quem usa bastante em casa ou no trabalho. Siga as instruções do rótulo antes de usar.", "cat": "Limpeza da casa", "img": "assets/produtos/18.webp"}, {"id": 19, "name": "Limpador Perfumado Kaiak 5L", "price": 1990, "stock": 0, "desc": "Ideal para a limpeza do dia a dia, ele limpa pisos e superfícies laváveis deixando um perfume agradável de Kaiak no ambiente. O galão de 5 litros é prático para usar em casa, na loja ou no escritório e manter tudo limpo e cheiroso.", "cat": "Limpeza da casa", "img": "assets/produtos/19.webp"}, {"id": 20, "name": "Detergente Maçã 5L QuimiProl", "price": 1990, "stock": 1, "desc": "Detergente com fragrância de maçã para lavar louça, panelas e utensílios no dia a dia, ajudando a remover a sujeira e deixando um cheirinho agradável. O galão de 5 litros é prático para quem usa bastante em casa ou no trabalho. É só colocar na esponja e começar a limpeza.", "cat": "Limpeza da casa", "img": "assets/produtos/20.webp"}, {"id": 21, "name": "Tira Manchas em Pó 500g", "price": 2290, "stock": 3, "desc": "Da Quimiprol, esse pó ajuda no cuidado das roupas na lavagem, principalmente as brancas, como reforço contra as manchas do dia a dia. É sem cloro, com O2, vem em pote de 500g e vale ter por perto na área de serviço. Antes de usar, leia as instruções do rótulo.", "cat": "Roupas", "img": "assets/produtos/21.webp"}, {"id": 22, "name": "Hipoclorito de Sódio 5L Quimiprol", "price": 3290, "stock": 0, "desc": "Ideal para a limpeza pesada do dia a dia, ajuda a limpar pisos, banheiros e áreas externas da casa ou do comércio. O galão de 5 litros é prático para quem usa com frequência e quer manter tudo limpo sem ficar repondo toda hora. Por ser um produto forte, use com cuidado e siga as instruções do rótulo.", "cat": "Limpeza da casa", "img": "assets/produtos/22.webp"}, {"id": 23, "name": "Cloro 5 Litros", "price": 2290, "stock": 1, "desc": "Ótima ajuda na limpeza mais pesada de casa, para cuidar de pisos, banheiro, quintal e área de serviço com praticidade. O galão de 5 litros é ideal para quem usa cloro com frequência no dia a dia. Por ser um produto forte, use com cuidado e siga as instruções do rótulo.", "cat": "Limpeza da casa", "img": "assets/produtos/23.webp"}, {"id": 24, "name": "Lava Roupas Quimiplus c/ Peróxido 5 Litros", "price": 2790, "stock": 0, "desc": "Para lavar as roupas do dia a dia em casa, esse lava-roupas com peróxido ajuda a deixar as peças limpas e prontas para usar. A embalagem de 5 litros é bem prática para quem lava roupa com frequência. Passe na loja e leve o seu para facilitar a rotina da lavanderia.", "cat": "Roupas", "img": "assets/produtos/24.webp"}, {"id": 25, "name": "Limpa Piso 5 Litros Quimiprol", "price": 1990, "stock": 0, "desc": "Para a limpeza do dia a dia, ajuda a tirar a sujeira dos pisos da casa e deixar o chão com sensação de limpo. Vem em galão de 5 litros, um tamanho prático para quem limpa com frequência e quer manter tudo cuidado sem complicação.", "cat": "Limpeza da casa", "img": "assets/produtos/25.webp"}, {"id": 26, "name": "Amaciante Concentrado Carícia 1 Litro", "price": 1490, "stock": 5, "desc": "Para deixar as roupas mais macias e perfumadas na lavagem do dia a dia, na máquina ou no tanque. É o amaciante concentrado Bem Me Quer, fragrância Carícia, em frasco de 1 litro que rende 4 litros, como mostra o rótulo. Boa escolha para as peças da família ficarem com um cheirinho agradável.", "cat": "Roupas", "img": "assets/produtos/26.webp"}, {"id": 27, "name": "Aromatizante Amadeirado 500 ml", "price": 1690, "stock": 2, "desc": "Para deixar a casa com cheirinho bom no dia a dia, é só borrifar este aromatizante amadeirado de 500 ml nos ambientes. Vai bem na sala, no quarto, no banheiro e na loja, ajudando a perfumar o espaço depois da limpeza ou quando receber visita.", "cat": "Perfume e cuidados", "img": "assets/produtos/27.webp"}, {"id": 28, "name": "Aromatizante Algodão 500 ml", "price": 1690, "stock": 4, "desc": "Aromatizante de ambientes em spray para perfumar a casa com cheirinho de algodão e deixar o lugar mais agradável. É só borrifar na sala, no quarto, no banheiro ou onde quiser renovar o ar. Vem com 500 ml, prático para ter sempre à mão depois da limpeza ou antes de receber visita.", "cat": "Perfume e cuidados", "img": "assets/produtos/28.webp"}, {"id": 29, "name": "Amaciante Premium Encapsulado 2 Litros", "price": 990, "stock": 2, "desc": "Para deixar suas roupas macias e perfumadas na lavagem do dia a dia, essa opção premium encapsulada, na versão azul tradicional, vem com 2 litros. Use no enxágue de toalhas, lençóis e peças da família para um toque mais gostoso e cheirinho bom depois de secar. Passe aqui na Lider Vendas e garanta o seu!", "cat": "Roupas", "img": "assets/produtos/29.webp"}, {"id": 30, "name": "Água p/ Lençóis Flor e Cereja", "price": 2590, "stock": 3, "desc": "Borrife nos lençóis, fronhas e demais roupas de cama para deixar tudo perfumado com o cheirinho de flor e cereja. É bem prático para o dia a dia, na hora de arrumar a cama ou um pouquinho antes de deitar. Assim, o quarto ganha uma sensação gostosa de frescor e cuidado, sem complicação.", "cat": "Perfume e cuidados", "img": "assets/produtos/30.webp"}, {"id": 31, "name": "Água p/ Lençóis Bamboo 500 ml", "price": 2590, "stock": 1, "desc": "Ideal para borrifar nos lençóis e na roupa de cama e deixar um cheirinho fresco de bamboo no quarto. Vem em frasco spray de 500 ml, prático para usar no dia a dia e renovar a sensação de cama limpa. Passe na loja e garanta o seu para deixar a hora de dormir mais gostosa.", "cat": "Perfume e cuidados", "img": "assets/produtos/31.webp"}, {"id": 32, "name": "Preteador de Painel e Pneu 500 ml", "price": 1190, "stock": 2, "desc": "Quer deixar o carro com aspecto mais cuidado? Este preteador serve para dar brilho e realçar o preto do painel e dos pneus, renovando o visual por dentro e por fora. A embalagem de 500 ml é prática para usar em casa, seguindo as indicações do rótulo.", "cat": "Automotivo", "img": "assets/produtos/32.webp"}, {"id": 33, "name": "Lava Roupa Quimiplus c/ Peróxido 2 Litros", "price": 1290, "stock": 8, "desc": "Lava-roupas líquido para a lavagem do dia a dia, na máquina ou no tanque, ajudando na limpeza das peças de toda a família. Vem em embalagem de 2 litros, com peróxido, prático para deixar na lavanderia e usar na rotina de casa.", "cat": "Roupas", "img": "assets/produtos/33.webp"}, {"id": 34, "name": "Sabonete Líquido Perfumado Vinolia 2 Litros", "price": 1390, "stock": 6, "desc": "Ideal para lavar as mãos no dia a dia, limpa e deixa um perfume agradável de Vinólia. A garrafa de 2 litros é prática para repor a saboneteira do banheiro ou do lavabo em casa ou no trabalho. Uma opção simples para manter as mãos limpas e cheirosas sempre que precisar.", "cat": "Perfume e cuidados", "img": "assets/produtos/34.webp"}, {"id": 35, "name": "Detergente Neutro 2 Litros", "price": 990, "stock": 3, "desc": "Para lavar a louça do dia a dia, ele ajuda a limpar pratos, copos, talheres e panelas na pia da cozinha. É neutro e vem em embalagem de 2 litros, prática para deixar à mão e usar sempre que precisar. Passe aqui e garanta o seu para facilitar a limpeza da casa.", "cat": "Limpeza da casa", "img": "assets/produtos/35.webp"}, {"id": 36, "name": "Detergente Automotivo c/ Cera 2 Litros", "price": 1290, "stock": 0, "desc": "Ideal para lavar o carro em casa, ele limpa a lataria e, por ter cera, ajuda a deixar um brilho bonito depois da lavagem. Vem em embalagem de 2 litros, prática para você cuidar do seu veículo com mais facilidade no dia a dia.", "cat": "Automotivo", "img": "assets/produtos/36.webp"}, {"id": 37, "name": "Álcool Perfumado Flores 5 Litros", "price": 2190, "stock": 1, "desc": "Ideal para a limpeza do dia a dia, ajuda a limpar pisos e superfícies laváveis deixando um cheirinho de flores no ambiente. O galão de 5 litros é prático para quem usa com frequência em casa ou no comércio. Passe e deixe a casa limpa e perfumada.", "cat": "Limpeza da casa", "img": "assets/produtos/37.webp"}, {"id": 38, "name": "Álcool Perfumado Rosas 5 Litros", "price": 2190, "stock": 1, "desc": "Serve para ajudar na limpeza do dia a dia em pisos e superfícies, deixando a casa perfumada com fragrância de rosas. O galão de 5 litros é uma opção prática para quem faz limpeza com frequência e quer manter o ambiente cheiroso.", "cat": "Limpeza da casa", "img": "assets/produtos/38.webp"}, {"id": 39, "name": "Álcool Perfumado Lavanda c/ Hortelã 5 Litros", "price": 2190, "stock": 1, "desc": "Ideal para limpar pisos, bancadas e outras superfícies do dia a dia, deixando o ambiente com cheirinho gostoso de lavanda com hortelã. O galão de 5 litros é prático para ter em casa e usar na rotina, mantendo tudo limpo e perfumado sem complicação.", "cat": "Limpeza da casa", "img": "assets/produtos/39.webp"}, {"id": 40, "name": "Desengordurante Quimi-90 5 Litros", "price": 2790, "stock": 0, "desc": "Para facilitar a faxina, ele ajuda a soltar a gordura de superfícies da cozinha e de outras áreas engorduradas, deixando a limpeza mais prática. É 3 em 1 e vem em galão de 5 litros, bom para ter sempre à mão. Siga as instruções do rótulo antes de usar.", "cat": "Limpeza da casa", "img": "assets/produtos/40.webp"}, {"id": 41, "name": "Amaciante Clean Branco 5 Litros", "price": 1790, "stock": 3, "desc": "Serve para amaciar e perfumar suas roupas no enxágue, tanto na máquina quanto no tanque. É a versão Sedução, de 5 litros e perfume intenso, prática para quem lava roupa com frequência em casa. Leve para deixar as peças com toque macio e cheirinho agradável.", "cat": "Roupas", "img": "assets/produtos/41.webp"}, {"id": 42, "name": "QuimiOx Oxigênio Ativo 5 Litros", "price": 2690, "stock": 23, "desc": "Limpador multiuso com oxigênio ativo e sem cloro, em galão de 5 litros para a limpeza do dia a dia. Serve para usar em pisos e outras superfícies laváveis da casa, ajudando a limpar a sujeira e deixar o ambiente mais agradável. Uma opção prática para quem quer cuidar da casa com um produto só.", "cat": "Limpeza da casa", "img": "assets/produtos/42.webp"}, {"id": 43, "name": "Amaciante Lavanda Óleo Essência 2 Litros", "price": 1190, "stock": 5, "desc": "Ideal para o enxágue das roupas do dia a dia, ele amacia as peças e deixa o perfume da essência de lavanda depois da lavagem. A garrafa de 2 litros é prática para a rotina da casa, seja em toalhas, lençóis ou roupas da família toda. Passe aqui e garanta o seu para a próxima lavagem.", "cat": "Roupas", "img": "assets/produtos/43.webp"}, {"id": 44, "name": "Percarbonato de Sódio 1 kg", "price": 2590, "stock": 5, "desc": "Ótimo aliado para reforçar a limpeza das roupas, principalmente peças brancas e claras, no dia a dia. Use junto com o sabão na máquina ou no molho para deixar as roupas com aparência mais limpa e bem cuidada. Pacote de 1 kg, prático para ter em casa; siga as instruções do rótulo.", "cat": "Roupas", "img": "assets/produtos/44.webp"}, {"id": 45, "name": "Amaciante Lavanda c/ Óleo Essencial 5 Litros", "price": 2290, "stock": 3, "desc": "Ideal para deixar suas roupas macias e com aquele perfume gostoso de lavanda depois da lavagem. Use na máquina ou no tanque, no enxágue das peças do dia a dia, e aproveite a embalagem de 5 litros com óleo essencial para cuidar bem da roupa da casa toda.", "cat": "Roupas", "img": "assets/produtos/45.webp"}, {"id": 46, "name": "Desinfetante Citrus 2 Litros", "price": 890, "stock": 4, "desc": "Ideal para a limpeza do dia a dia de pisos e superfícies laváveis da casa, deixando o ambiente com cheirinho cítrico refrescante. A embalagem de 2 litros é prática para usar na rotina do banheiro, da cozinha e da área de serviço, perfumando enquanto limpa.", "cat": "Limpeza da casa", "img": "assets/produtos/46.webp"}, {"id": 47, "name": "Desengordurante Quimi-90 1 Litro", "price": 1590, "stock": 3, "desc": "Na hora de limpar a cozinha, ele ajuda a soltar a gordura do fogão, das bancadas e de outras superfícies do dia a dia. Vem em frasco de 1 litro com borrifador, bem prático para aplicar onde você precisa. Como é desengordurante, siga as instruções do rótulo antes de usar.", "cat": "Limpeza da casa", "img": "assets/produtos/47.webp"}, {"id": 48, "name": "Sabão Líquido Herbal Glicerinado 2 Litros", "price": 1290, "stock": 5, "desc": "Para lavar as roupas do dia a dia, ajudando a limpar as peças e deixar um perfume herbal agradável depois da lavagem. Por ser líquido e glicerinado, é prático de usar na lavanderia e a embalagem de 2 litros atende bem a rotina da casa. Uma opção simples para manter a roupa da família limpa e cheirosa, sem complicação.", "cat": "Roupas", "img": "assets/produtos/48.webp"}, {"id": 49, "name": "Sabão Líquido de Coco 2 Litros", "price": 1290, "stock": 5, "desc": "Para lavar roupas no dia a dia, ajuda a limpar as peças e deixa um cheirinho de coco. A embalagem de 2 litros é prática para guardar na lavanderia e usar sempre que precisar. Passe aqui na Lider Vendas e leve o seu para facilitar a rotina!", "cat": "Roupas", "img": "assets/produtos/49.webp"}, {"id": 50, "name": "Sabão Líquido Azul 2 Litros", "price": 1290, "stock": 1, "desc": "Pra lavar as roupas do dia a dia, esse sabão líquido azul da Quimiprol ajuda na limpeza das peças e deixa tudo pronto pra usar de novo. Vem na garrafa de 2 litros, prática pra guardar na lavanderia e usar na rotina da casa. É uma opção simples pra manter suas roupas limpas sem complicação.", "cat": "Roupas", "img": "assets/produtos/50.webp"}, {"id": 51, "name": "Limpa Vidros 1 Litro", "price": 1590, "stock": 4, "desc": "Ideal para deixar vidros, espelhos e janelas limpos e com brilho no dia a dia, em casa ou no carro. Vem em frasco de 1 litro com borrifador, prático para aplicar e passar um pano seco logo em seguida. É uma ajuda simples para manter tudo transparente e bem cuidado.", "cat": "Limpeza da casa", "img": "assets/produtos/51.webp"}, {"id": 52, "name": "Detergente Limão 2 Litros", "price": 990, "stock": 4, "desc": "Ideal para lavar louças no dia a dia, ajuda a limpar pratos, copos, panelas e talheres na pia da cozinha. Tem fragrância de limão e embalagem de 2 litros, prática para quem usa bastante e quer manter a louça limpa e cheirosa.", "cat": "Limpeza da casa", "img": "assets/produtos/52.webp"}, {"id": 53, "name": "Desinfetante Pinho 2 Litros", "price": 890, "stock": 2, "desc": "Serve para desinfetar e perfumar pisos, banheiro e outras áreas da casa na limpeza do dia a dia, deixando aquele cheirinho de pinho. A garrafa de 2 litros é prática para ter sempre à mão na rotina da casa. Passe na loja e garanta o seu!", "cat": "Limpeza da casa", "img": "assets/produtos/53.webp"}, {"id": 54, "name": "Desinfetante Lavanda 2 Litros", "price": 890, "stock": 3, "desc": "Quer deixar a casa limpa e com um cheirinho gostoso de lavanda? Use na limpeza e higienização de pisos e outras superfícies, para perfumar o ambiente no dia a dia. A embalagem de 2 litros é prática para quem usa com frequência e gosta de ter o produto em casa.", "cat": "Limpeza da casa", "img": "assets/produtos/54.webp"}, {"id": 55, "name": "Desinfetante Eucalipto 2 Litros", "price": 890, "stock": 4, "desc": "Perfeito para a limpeza do dia a dia, ajuda a limpar e desinfetar pisos, banheiros e outras superfícies laváveis, deixando um agradável cheiro de eucalipto. A embalagem de 2 litros é prática para quem usa sempre em casa ou no comércio e quer manter o ambiente cheiroso e com sensação de frescor.", "cat": "Limpeza da casa", "img": "assets/produtos/55.webp"}, {"id": 56, "name": "Desinfetante Citronela 2 Litros", "price": 890, "stock": 2, "desc": "Boa opção para a limpeza do dia a dia, ajuda a deixar pisos e superfícies laváveis limpos e com cheirinho de citronela. Vem em embalagem de 2 litros, prática para cuidar da casa e deixar os ambientes perfumados.", "cat": "Limpeza da casa", "img": "assets/produtos/56.webp"}, {"id": 57, "name": "Bicarbonato + Álcool Multiuso 1 Litro", "price": 1590, "stock": 4, "desc": "Multiuso com bicarbonato e álcool em garrafa de 1 litro com borrifador, prático para a limpeza do dia a dia. Pode usar na cozinha, no banheiro e em móveis para ajudar a remover a sujeira das superfícies. É só borrifar, passar um pano e deixar o ambiente limpo e bem cuidado.", "cat": "Limpeza da casa", "img": "assets/produtos/57.webp"}, {"id": 58, "name": "Detergente Neutro 5 Litros", "price": 1990, "stock": 2, "desc": "Pra facilitar a lavagem dos pratos, copos, talheres e panelas no dia a dia da cozinha. É detergente neutro, feito para limpar a louça e deixar tudo pronto para usar de novo. O galão de 5 litros é prático para ter sempre à mão em casa.", "cat": "Limpeza da casa", "img": "assets/produtos/58.webp"}, {"id": 59, "name": "Sabão Líquido Coco 5 Litros", "price": 2490, "stock": 1, "desc": "Ideal para lavar roupas no dia a dia, ajuda a limpar as peças e deixar um cheirinho de coco depois da lavagem. A embalagem de 5 litros é prática para ter em casa, para quem lava com frequência e quer mais praticidade na hora de cuidar das roupas da família.", "cat": "Roupas", "img": "assets/produtos/59.webp"}, {"id": 60, "name": "Sabão Líquido Herbal Glicerinado 5 Litros", "price": 2490, "stock": 2, "desc": "Ideal para lavar as roupas do dia a dia, ele ajuda a limpar as peças e deixa um perfume herbal agradável depois da lavagem. A versão glicerinada vem em galão de 5 litros, prático para ter em casa e usar na lavanderia sempre que precisar.", "cat": "Roupas", "img": "assets/produtos/60.webp"}, {"id": 61, "name": "Sabão Líquido Azul 5 Litros", "price": 2490, "stock": 2, "desc": "Sabão líquido para lavar as roupas do dia a dia, nas peças brancas e coloridas, ajudando a deixar tudo limpo e bem cuidado. A embalagem de 5 litros é prática para quem lava roupa com frequência e quer ter o produto sempre à mão na lavanderia. Uma escolha simples para a rotina da casa.", "cat": "Roupas", "img": "assets/produtos/61.webp"}, {"id": 62, "name": "Amaciante Rosa 2 Litros", "price": 890, "stock": 5, "desc": "Pra deixar as roupas macias e perfumadas depois da lavagem, do jeito que a gente gosta. Use na máquina ou no tanque, na etapa do enxágue, nas peças do dia a dia de toda a família. É a versão rosa, em embalagem de 2 litros, prática pra ter sempre em casa.", "cat": "Roupas", "img": "assets/produtos/62.webp"}, {"id": 63, "name": "Neutralizador de Odores Mentol 2 Litros", "price": 1190, "stock": 0, "desc": "Ideal para ajudar a neutralizar odores desagradáveis e deixar sua casa com um cheirinho fresco de mentol. Use no dia a dia em ambientes como banheiro, cozinha e área dos pets, sempre que quiser renovar o ar do lugar. Vem em embalagem de 2 litros, prática para ter sempre em casa.", "cat": "Perfume e cuidados", "img": "assets/produtos/63.webp"}, {"id": 64, "name": "Aromatizante Limão Siciliano 500 ml", "price": 1690, "stock": 2, "desc": "Ideal para deixar o ambiente com cheiro agradável de limão siciliano no dia a dia. É só borrifar na sala, no quarto, no banheiro ou no escritório para perfumar e trazer sensação de frescor. Vem em frasco spray de 500 ml, prático para usar quando quiser renovar o perfume do lugar.", "cat": "Perfume e cuidados", "img": "assets/produtos/64.webp"}, {"id": 65, "name": "Amaciante Rosa 5 Litros", "price": 1790, "stock": 3, "desc": "Para usar no enxágue da roupa, ele ajuda a deixar as peças mais macias e perfumadas para o dia a dia. Na versão rosa, com toque de ternura, deixa um cheirinho agradável nas roupas da família. A embalagem de 5 litros é prática para a lavanderia, passe aqui e garanta a sua!", "cat": "Roupas", "img": "assets/produtos/65.webp"}, {"id": 66, "name": "Amaciante Concentrado Romance 1 Litro", "price": 1490, "stock": 4, "desc": "Para deixar suas roupas macias e perfumadas no enxágue, com a fragrância Romance. É o amaciante concentrado Bem Me Quer, da Quimiprol, em garrafa de 1 litro, prático para cuidar das peças do dia a dia, seja na máquina ou no tanque.", "cat": "Roupas", "img": "assets/produtos/66.webp"}, {"id": 67, "name": "Amaciante Concentrado Intenso 1 Litro", "price": 1490, "stock": 3, "desc": "Para deixar suas roupas macias e com perfume agradável, use este amaciante concentrado intenso Bem Me Quer na lavagem do dia a dia. Ele ajuda a cuidar das peças da família, deixando o toque mais macio depois de lavar. Vem em embalagem de 1 litro, prática para ter sempre à mão na lavanderia.", "cat": "Roupas", "img": "assets/produtos/67.webp"}, {"id": 68, "name": "Amaciante Branco 2 Litros", "price": 890, "stock": 5, "desc": "Para deixar suas roupas macias e com toque agradável depois da lavagem, esse amaciante Clean branco de 2 litros é uma boa opção para o dia a dia. Use em peças de uso diário, toalhas e lençóis para ter mais conforto na hora de vestir e usar. Passe aqui na Lider Vendas e garanta o seu!", "cat": "Roupas", "img": "assets/produtos/68.webp"}, {"id": 69, "name": "Amaciante Azul 5 Litros", "price": 1790, "stock": 0, "desc": "Ideal para deixar suas roupas mais macias e perfumadas depois da lavagem, no dia a dia da casa. Use na máquina ou no tanque, nas peças do uso diário, para dar aquele toque de maciez e perfume que a gente gosta. Vem em galão de 5 litros, prático para quem lava roupa com frequência.", "cat": "Roupas", "img": "assets/produtos/69.webp"}, {"id": 70, "name": "Amaciante Azul 2 Litros", "price": 890, "stock": 4, "desc": "Ideal para deixar suas roupas macias e com perfume agradável depois da lavagem. Use na máquina ou no tanque, no enxágue, para tecidos do dia a dia ficarem mais gostosos de vestir e de usar em casa. Garrafa de 2 litros, prática para quem lava roupa com frequência.", "cat": "Roupas", "img": "assets/produtos/70.webp"}, {"id": 71, "name": "Amaciante Amarelo 5 Litros", "price": 1790, "stock": 3, "desc": "Para amaciar e perfumar as roupas da família, use na lavagem na máquina ou no tanque, do jeitinho que você já faz em casa. O galão de 5 litros é bem prático para a rotina e ajuda a deixar as peças macias e com cheirinho agradável. Passa aqui e leva o seu!", "cat": "Roupas", "img": "assets/produtos/71.webp"}, {"id": 72, "name": "Amaciante Amarelo 2 Litros", "price": 890, "stock": 3, "desc": "Para deixar suas roupas mais macias e com cheirinho gostoso depois da lavagem. É só usar no enxágue, na máquina ou no tanque, do jeitinho que você já faz em casa. Garrafa de 2 litros, prática para o dia a dia da família.", "cat": "Roupas", "img": "assets/produtos/72.webp"}, {"id": 73, "name": "Água Sanitária Perfumada 5 Litros", "price": 1790, "stock": 0, "desc": "Serve para a limpeza da casa e para o cuidado com as roupas, ajudando a alvejar as peças e deixando um perfume agradável. Com cloro ativo, vem em galão de 5 litros, prático para a rotina de limpeza. Use com cuidado e siga as instruções do rótulo.", "cat": "Limpeza da casa", "img": "assets/produtos/73.webp"}, {"id": 74, "name": "Água Sanitária 5 Litros", "price": 1090, "stock": 17, "desc": "Ideal para a limpeza pesada do dia a dia, ajuda a limpar banheiros, cozinhas, quintais e outras áreas laváveis da casa. Vem em galão de 5 litros, para uso geral e com cloro ativo, prático para manter em casa. Use com cuidado e siga as instruções do rótulo.", "cat": "Limpeza da casa", "img": "assets/produtos/74.webp"}, {"id": 75, "name": "Água Sanitária 2 Litros", "price": 590, "stock": 39, "desc": "Boa opção para a limpeza pesada da casa, em pisos, banheiro e áreas externas, ajudando a deixar os ambientes mais limpos no dia a dia. Vem em embalagem de 2 litros, prática para quem usa com frequência nas tarefas de limpeza. Por ser um produto forte, siga sempre as instruções do rótulo.", "cat": "Limpeza da casa", "img": "assets/produtos/75.webp"}, {"id": 76, "name": "Alvejante s/ Cloro 5 Litros", "price": 2090, "stock": 2, "desc": "Para reforçar a lavagem das roupas no dia a dia e ajudar a deixar as peças mais limpas e bem cuidadas. É uma opção sem cloro, em embalagem de 5 litros, prática para usar na máquina ou no tanque. Siga as instruções do rótulo para usar do jeito certo.", "cat": "Roupas", "img": "assets/produtos/76.webp"}, {"id": 77, "name": "Alvejante s/ Cloro 2 Litros", "price": 1090, "stock": 1, "desc": "Para ajudar na lavagem das roupas, reforçando a limpeza das peças no dia a dia e deixando um perfume floral de lavanda. A embalagem de 2 litros, sem cloro, é prática para usar na máquina ou no tanque. Boa escolha para cuidar das roupas da casa com mais praticidade.", "cat": "Roupas", "img": "assets/produtos/77.webp"}];
+const WHATS = "5551997254096";
+const cart = new Map();
+let activeCat = "Todos";
+const fmt = c => (c/100).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const byId = id => PRODUCTS.find(p=>p.id===id);
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+
+const catsEl=document.getElementById("cats");
+["Todos",...new Set(PRODUCTS.map(p=>p.cat))].forEach(c=>{
+  const b=document.createElement("button");
+  b.className="cat"+(c===activeCat?" active":""); b.textContent=c;
+  b.onclick=()=>{activeCat=c;document.querySelectorAll(".cat").forEach(x=>x.classList.toggle("active",x.textContent===c));render();};
+  catsEl.appendChild(b);
+});
+document.getElementById("search").addEventListener("input",render);
+
+function qtyControl(p){
+  const q=cart.get(p.id)||0;
+  if(p.stock===0) return `<button class="add-btn" disabled>Esgotado</button>`;
+  if(q===0) return `<button class="add-btn" onclick="event.stopPropagation();setQty(${p.id},1)">Adicionar 🛒</button>`;
+  return `<div class="qty-row" onclick="event.stopPropagation()">
+    <button onclick="setQty(${p.id},${q-1})">−</button><b>${q}</b>
+    <button onclick="setQty(${p.id},${q+1})">+</button></div>`;
+}
+function render(){
+  const q=norm(document.getElementById("search").value.trim());
+  const list=PRODUCTS.filter(p=>(activeCat==="Todos"||p.cat===activeCat)&&(!q||norm(p.name).includes(q)));
+  const grid=document.getElementById("grid");
+  if(!list.length){grid.innerHTML='<div class="empty">Nenhum produto encontrado. 😕</div>';return;}
+  grid.innerHTML=list.map(p=>`
+    <article class="card" onclick="openDetail(${p.id})">
+      <div class="ph">
+        <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="imgFallback(this,'${p.name.replace(/'/g,"")}')">
+        ${p.stock===0?'<span class="badge-out">Esgotado</span>':(p.stock<=2?`<span class="badge-low">Só ${p.stock} un.</span>`:"")}
+      </div>
+      <div class="info">
+        <div class="name">${p.name}</div>
+        <div class="price">${fmt(p.price)}</div>
+        ${qtyControl(p)}
+      </div>
+    </article>`).join("");
+}
+function imgFallback(img,name){
+  const colors=["#ff7a00","#00a6a6","#7b1fa2","#2e7d32","#1565c0","#c62828"];
+  const d=document.createElement("div");d.className="fallback";
+  d.style.background=colors[name.length%colors.length];d.textContent=name;
+  img.replaceWith(d);
+}
+function setQty(id,q){
+  const p=byId(id);
+  if(q>p.stock){toast(`Só temos ${p.stock} un. de ${p.name}`);q=p.stock;}
+  if(q<=0) cart.delete(id); else cart.set(id,q);
+  render();renderCartBar();
+  if(document.getElementById("overlay").classList.contains("show")){
+    if(sheetMode==="detail") openDetail(id,true);
+    if(sheetMode==="cart") openCart(true);
+  }
+}
+function cartTotals(){
+  let count=0,total=0;
+  cart.forEach((q,id)=>{count+=q;total+=q*byId(id).price;});
+  return{count,total};
+}
+function renderCartBar(){
+  const{count,total}=cartTotals();
+  document.getElementById("cartBar").classList.toggle("show",count>0);
+  document.getElementById("cartCount").textContent=count===1?"1 item no pedido":count+" itens no pedido";
+  document.getElementById("cartTotal").textContent=fmt(total);
+}
+let sheetMode=null;
+function showSheet(html){document.getElementById("sheet").innerHTML=html;document.getElementById("overlay").classList.add("show");}
+function closeSheet(){document.getElementById("overlay").classList.remove("show");sheetMode=null;}
+document.getElementById("overlay").addEventListener("click",e=>{if(e.target.id==="overlay")closeSheet();});
+
+function openDetail(id,keep){
+  const p=byId(id);sheetMode="detail";
+  showSheet(`
+    <button class="close" onclick="closeSheet()">✕</button>
+    <img class="big" src="${p.img}" alt="${p.name}" onerror="imgFallback(this,'${p.name.replace(/'/g,"")}')">
+    <h2>${p.name}</h2>
+    <div class="price">${fmt(p.price)}</div>
+    <div class="stock ${p.stock===0?"out":""}">${p.stock===0?"Produto esgotado no momento":(p.stock<=2?`Corre! Só restam ${p.stock} un.`:"Em estoque ✓")}</div>
+    <p class="desc">${p.desc}</p>
+    ${qtyControl(p)}`);
+}
+function openCart(keep){
+  sheetMode="cart";
+  const{total}=cartTotals();
+  if(cart.size===0){showSheet(`<button class="close" onclick="closeSheet()">✕</button><h2>Seu pedido</h2><p class="desc">O carrinho está vazio. Toque em "Adicionar" nos produtos que quiser.</p>`);return;}
+  const items=[...cart.entries()].map(([id,q])=>{const p=byId(id);return `
+    <div class="cart-item">
+      <img src="${p.img}" alt="${p.name}" onerror="this.style.visibility='hidden'">
+      <div class="ci-info"><div class="ci-name">${p.name}</div>
+      <div class="ci-price">${fmt(p.price*q)}</div></div>
+      <div class="qty-row"><button onclick="setQty(${id},${q-1})">−</button><b>${q}</b><button onclick="setQty(${id},${q+1})">+</button></div>
+    </div>`;}).join("");
+  showSheet(`
+    <button class="close" onclick="closeSheet()">✕</button>
+    <h2>Seu pedido 🛒</h2>
+    ${items}
+    <div class="cart-total"><span>Total</span><span>${fmt(total)}</span></div>
+    <button class="whats-btn" onclick="sendWhats()">Pedir pelo WhatsApp 💬</button>`);
+}
+document.getElementById("cartOpen").onclick=()=>openCart();
+function sendWhats(){
+  const{total}=cartTotals();
+  const lines=["Olá, Paulo! Quero fazer um pedido na Lider Vendas:",""];
+  cart.forEach((q,id)=>{const p=byId(id);lines.push(`• ${q}x ${p.name} — ${fmt(p.price*q)}`);});
+  lines.push("",`Total: ${fmt(total)}`);
+  window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent(lines.join("\n"))}`,"_blank");
+}
+let toastTimer;
+function toast(msg){
+  const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2600);
+}
+document.getElementById("shareBtn").onclick=async()=>{
+  const data={title:"Lider Vendas",text:"Conheça a Lider Vendas! Produtos de limpeza e automotivos com qualidade e preço justo. Veja o catálogo e faça seu pedido:",url:location.href};
+  if(navigator.share){try{await navigator.share(data);}catch(e){}}
+  else{
+    try{await navigator.clipboard.writeText(data.text+" "+data.url);toast("Link copiado! Agora cole no WhatsApp ou onde quiser enviar.");}
+    catch(e){toast("Copie o link da barra do navegador para compartilhar.");}
+  }
+};
+render();
+</script>
+</body>
+</html>
