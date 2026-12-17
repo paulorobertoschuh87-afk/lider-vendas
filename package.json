@@ -1,0 +1,10 @@
+{
+  "name": "lider-vendas-sync",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lider Vendas — loja e painel sincronizados (preço alterado no painel aparece na hora para o cliente)",
+  "main": "server.js",
+  "engines": { "node": ">=22.5" },
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "pg": "^8.23.1" }
+}

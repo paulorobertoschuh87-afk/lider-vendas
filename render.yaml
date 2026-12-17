@@ -1,10 +1,16 @@
+# Lider Vendas sincronizada no Render GRATUITO (https://render.com)
+# New > Blueprint > conecte o repositório com este projeto.
+# Defina DATABASE_URL (Neon) e ADMIN_PASSWORD nas variáveis de ambiente.
+# Sem disco: os dados ficam no PostgreSQL externo gratuito.
 services:
   - type: web
     name: lider-vendas
-    runtime: static
-    buildCommand: ""
-    staticPublishPath: .
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false

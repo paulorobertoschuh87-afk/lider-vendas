@@ -1,0 +1,772 @@
+[
+ {
+  "id": 1,
+  "code": null,
+  "name": "Limpa Porcelanato Quimipro l",
+  "img": 1465192,
+  "costPriceCents": 890,
+  "salePriceCents": 1690,
+  "stock": 4,
+  "description": "Perfeito para cuidar do porcelanato da casa no dia a dia, ele ajuda a limpar o piso e a deixar o ambiente com aquela sensação de casa bem cuidada. É uma opção prática para a limpeza de rotina de salas, quartos e corredores. Passe aqui na loja e garanta o seu para manter seu piso sempre limpinho."
+ },
+ {
+  "id": 2,
+  "code": null,
+  "name": "QuimiProl Oxigênio Ativo 1L",
+  "img": 1465160,
+  "costPriceCents": 1250,
+  "salePriceCents": 1990,
+  "stock": 9,
+  "description": "Limpador com oxigênio ativo em spray de 1 litro, prático para a limpeza do dia a dia de pisos, azulejos e outras superfícies laváveis da cozinha e do banheiro. Ele ajuda a soltar a sujeira e deixa o ambiente com aquela sensação boa de casa limpa. Use seguindo as instruções do rótulo."
+ },
+ {
+  "id": 3,
+  "code": "80",
+  "name": "Detergente Maçã 2L quimiprol",
+  "img": 1393109,
+  "costPriceCents": 700,
+  "salePriceCents": 990,
+  "stock": 2,
+  "description": "Serve para lavar louças, panelas e talheres no dia a dia, ajudando a limpar a sujeira e deixando a cozinha com um cheirinho agradável. Tem fragrância de maçã e vem em embalagem de 2L, boa para quem usa bastante em casa. É uma opção prática para manter a pia em ordem sem complicação."
+ },
+ {
+  "id": 4,
+  "code": "79",
+  "name": "Preteador de Pneus QuimiProl 500ml",
+  "img": 1391498,
+  "costPriceCents": 1590,
+  "salePriceCents": 2190,
+  "stock": 6,
+  "description": "Ideal para dar aquele acabamento no carro depois da lavagem, ele ajuda a deixar os pneus mais pretinhos e com brilho, com aspecto de renovado. É só aplicar nos pneus conforme as instruções do rótulo e pronto: visual mais bonito e cuidado para o seu veículo. Garrafa de 500ml, prática para ter em casa ou na garagem."
+ },
+ {
+  "id": 5,
+  "code": "78",
+  "name": "Gel para Painel QuimiProl 500g",
+  "img": 1391480,
+  "costPriceCents": 1790,
+  "salePriceCents": 2390,
+  "stock": 5,
+  "description": "Perfeito para cuidar do painel do carro e deixar o interior com um visual mais caprichado. Este gel de 500g ajuda a dar brilho e manter o painel com aspecto bem cuidado no dia a dia. Aplique seguindo as orientações do rótulo e deixe seu carro pronto para rodar."
+ },
+ {
+  "id": 6,
+  "code": "77",
+  "name": "Detergente Colorado 2L Quimiprol",
+  "img": 1391451,
+  "costPriceCents": 750,
+  "salePriceCents": 1090,
+  "stock": 5,
+  "description": "Detergente clorado de 2L para a limpeza pesada, indicado para sanitários, roupas brancas e limpeza em geral da casa. Ajuda a limpar as sujeiras do dia a dia e é prático para ter sempre à mão na rotina. Por ser um produto forte, use seguindo as instruções do rótulo."
+ },
+ {
+  "id": 7,
+  "code": "76",
+  "name": "Cloro Líquido 2L Quimiprol",
+  "img": 1391407,
+  "costPriceCents": 780,
+  "salePriceCents": 1090,
+  "stock": 5,
+  "description": "Cloro líquido de 2L para a limpeza pesada do dia a dia, indicado para ajudar a limpar pisos, banheiros e áreas externas da casa. É uma opção prática para quem precisa de um produto forte na faxina e quer manter os ambientes limpos. Use com cuidado e siga sempre as instruções do rótulo."
+ },
+ {
+  "id": 8,
+  "code": "74",
+  "name": "Multiuso capim limão 5L Quimiprol",
+  "img": 1391375,
+  "costPriceCents": 1690,
+  "salePriceCents": 2190,
+  "stock": 1,
+  "description": "Ideal para a limpeza do dia a dia, ajuda a limpar pisos, bancadas e outras superfícies laváveis, deixando um cheirinho de capim-limão. Vem em galão de 5 litros, ótimo para quem quer praticidade em casa ou no trabalho. Passe aqui e garanta o seu para facilitar a faxina!"
+ },
+ {
+  "id": 9,
+  "code": "73",
+  "name": "Desinfetante Eucalipto 5L Quimiprol",
+  "img": 1391351,
+  "costPriceCents": 1250,
+  "salePriceCents": 1690,
+  "stock": 1,
+  "description": "Perfeito para a limpeza do dia a dia, ajuda a deixar pisos e superfícies laváveis limpos e com cheirinho de eucalipto. O galão de 5 litros é prático para a casa ou para o comércio, para você não ficar sem produto toda hora. Use seguindo as instruções do rótulo e deixe o ambiente limpo e perfumado."
+ },
+ {
+  "id": 10,
+  "code": "72",
+  "name": "Desinfetante Lavanda 5L Quimiprol",
+  "img": 1391338,
+  "costPriceCents": 1250,
+  "salePriceCents": 1690,
+  "stock": 0,
+  "description": "Ideal para a limpeza do dia a dia, ajuda a deixar pisos, banheiro e outros cantinhos da casa limpos e com aquele cheirinho gostoso de lavanda. O galão de 5L é bem prático para quem usa com frequência e gosta de manter tudo perfumado."
+ },
+ {
+  "id": 11,
+  "code": "71",
+  "name": "Desinfetante Citrus 5L Quimiprol",
+  "img": 1391330,
+  "costPriceCents": 1250,
+  "salePriceCents": 1690,
+  "stock": 1,
+  "description": "Para deixar a casa limpa e com aquele cheirinho cítrico, é uma boa escolha para pisos, banheiros e outros cantinhos do dia a dia. O galão de 5 litros é prático e ajuda você a manter a limpeza sempre em dia, sem complicação."
+ },
+ {
+  "id": 12,
+  "code": "70",
+  "name": "Desinfetante Perfumado Pinho 5L",
+  "img": 1391320,
+  "costPriceCents": 1250,
+  "salePriceCents": 1690,
+  "stock": 1,
+  "description": "Serve para limpar pisos e outras superfícies laváveis, deixando a casa com aquele cheirinho gostoso de pinho. É uma boa opção para a faxina do dia a dia em casa ou no comércio. O galão de 5 litros é prático de guardar e ajuda a manter o ambiente limpo e perfumado."
+ },
+ {
+  "id": 13,
+  "code": "68",
+  "name": "Desinfetante Citronela 5L Quimprol",
+  "img": 1391310,
+  "costPriceCents": 1250,
+  "salePriceCents": 1690,
+  "stock": 0,
+  "description": "Para limpar e perfumar a casa no dia a dia, é uma boa escolha para pisos, banheiros e área de serviço, deixando aquele cheirinho de citronela no ambiente. Vem em galão de 5 litros, prático para quem faz limpeza com frequência."
+ },
+ {
+  "id": 14,
+  "code": "67",
+  "name": "Limpador Perfumado Talco 5L quimiprol",
+  "img": 1391246,
+  "costPriceCents": 1450,
+  "salePriceCents": 1990,
+  "stock": 1,
+  "description": "Ideal para a limpeza do dia a dia, ajuda a deixar pisos e superfícies laváveis limpos e com cheirinho de talco. Vem em galão de 5 litros, ótimo para quem quer praticidade em casa ou no trabalho. Passe aqui na loja e garanta o seu!"
+ },
+ {
+  "id": 15,
+  "code": "61",
+  "name": "Limpador Perfumado Bamboo 5L quimiprol",
+  "img": 1391224,
+  "costPriceCents": 1450,
+  "salePriceCents": 1990,
+  "stock": 1,
+  "description": "Ótimo para a faxina do dia a dia, ele ajuda a limpar os pisos e deixa um cheirinho agradável de bamboo pela casa. É daqueles que a gente usa e já sente o ambiente mais gostoso. E vem em galão de 5 litros, bem prático para quem usa com frequência."
+ },
+ {
+  "id": 16,
+  "code": "57",
+  "name": "Limpador Perfumado Frutas Vermelhas 5L quimiprol",
+  "img": 1391201,
+  "costPriceCents": 1450,
+  "salePriceCents": 1990,
+  "stock": 2,
+  "description": "Para limpar pisos e superfícies laváveis no dia a dia, deixando o ambiente com um perfume agradável de frutas vermelhas. O galão de 5L é prático para quem faz limpeza com frequência, em casa ou no comércio. É só usar na rotina e manter tudo limpo e cheiroso."
+ },
+ {
+  "id": 17,
+  "code": "66",
+  "name": "Cravo & Canela Condicionador 5L",
+  "img": 1391150,
+  "costPriceCents": 1450,
+  "salePriceCents": 1990,
+  "stock": 0,
+  "description": "Para limpar e perfumar a casa no dia a dia, deixando um cheirinho marcante de cravo e canela no ambiente. O galão de 5L é prático para a limpeza de pisos e outras superfícies laváveis, ajudando a manter tudo limpo e cheiroso sem complicação."
+ },
+ {
+  "id": 18,
+  "code": "65",
+  "name": "Limpador de alumínio 5 litros quimiprol",
+  "img": 1391115,
+  "costPriceCents": 2390,
+  "salePriceCents": 3190,
+  "stock": 1,
+  "description": "Ideal para limpar panelas, formas e utensílios de alumínio, ajudando a remover a sujeira do dia a dia e deixar as peças com mais brilho. Galão de 5 litros da Quimiprol, prático para quem usa bastante em casa ou no trabalho. Siga as instruções do rótulo antes de usar."
+ },
+ {
+  "id": 19,
+  "code": "64",
+  "name": "Limpador perfumado Kaiak 5L",
+  "img": 1391083,
+  "costPriceCents": 1450,
+  "salePriceCents": 1990,
+  "stock": 0,
+  "description": "Ideal para a limpeza do dia a dia, ele limpa pisos e superfícies laváveis deixando um perfume agradável de Kaiak no ambiente. O galão de 5 litros é prático para usar em casa, na loja ou no escritório e manter tudo limpo e cheiroso."
+ },
+ {
+  "id": 20,
+  "code": "63",
+  "name": "Detergente Maçã 5L QuimiPROL",
+  "img": 1391048,
+  "costPriceCents": 1460,
+  "salePriceCents": 1990,
+  "stock": 1,
+  "description": "Detergente com fragrância de maçã para lavar louça, panelas e utensílios no dia a dia, ajudando a remover a sujeira e deixando um cheirinho agradável. O galão de 5 litros é prático para quem usa bastante em casa ou no trabalho. É só colocar na esponja e começar a limpeza."
+ },
+ {
+  "id": 21,
+  "code": "62",
+  "name": "Tira Manchas em Pó 500g",
+  "img": 1383004,
+  "costPriceCents": 1590,
+  "salePriceCents": 2290,
+  "stock": 3,
+  "description": "Da Quimiprol, esse pó ajuda no cuidado das roupas na lavagem, principalmente as brancas, como reforço contra as manchas do dia a dia. É sem cloro, com O2, vem em pote de 500g e vale ter por perto na área de serviço. Antes de usar, leia as instruções do rótulo."
+ },
+ {
+  "id": 22,
+  "code": "60",
+  "name": "Hipoclorito de Sódio 5L quimiprol",
+  "img": 1371159,
+  "costPriceCents": 2490,
+  "salePriceCents": 3290,
+  "stock": 0,
+  "description": "Ideal para a limpeza pesada do dia a dia, ajuda a limpar pisos, banheiros e áreas externas da casa ou do comércio. O galão de 5 litros é prático para quem usa com frequência e quer manter tudo limpo sem ficar repondo toda hora. Por ser um produto forte, use com cuidado e siga as instruções do rótulo."
+ },
+ {
+  "id": 23,
+  "code": "59",
+  "name": "Cloro 5 litros",
+  "img": 1371056,
+  "costPriceCents": 1590,
+  "salePriceCents": 2290,
+  "stock": 1,
+  "description": "Ótima ajuda na limpeza mais pesada de casa, para cuidar de pisos, banheiro, quintal e área de serviço com praticidade. O galão de 5 litros é ideal para quem usa cloro com frequência no dia a dia. Por ser um produto forte, use com cuidado e siga as instruções do rótulo."
+ },
+ {
+  "id": 24,
+  "code": "58",
+  "name": "Lava roupas quimiplus c/peroxido 5 litros",
+  "img": 1370987,
+  "costPriceCents": 1999,
+  "salePriceCents": 2790,
+  "stock": 0,
+  "description": "Para lavar as roupas do dia a dia em casa, esse lava-roupas com peróxido ajuda a deixar as peças limpas e prontas para usar. A embalagem de 5 litros é bem prática para quem lava roupa com frequência. Passe na loja e leve o seu para facilitar a rotina da lavanderia."
+ },
+ {
+  "id": 25,
+  "code": "56",
+  "name": "Limpa piso 5 litros quimiprol",
+  "img": 1370887,
+  "costPriceCents": 1350,
+  "salePriceCents": 1990,
+  "stock": 0,
+  "description": "Para a limpeza do dia a dia, ajuda a tirar a sujeira dos pisos da casa e deixar o chão com sensação de limpo. Vem em galão de 5 litros, um tamanho prático para quem limpa com frequência e quer manter tudo cuidado sem complicação."
+ },
+ {
+  "id": 26,
+  "code": "55",
+  "name": "Amaciante concentrado carícia 1 litro",
+  "img": 1234188,
+  "costPriceCents": 1090,
+  "salePriceCents": 1490,
+  "stock": 5,
+  "description": "Para deixar as roupas mais macias e perfumadas na lavagem do dia a dia, na máquina ou no tanque. É o amaciante concentrado Bem Me Quer, fragrância Carícia, em frasco de 1 litro que rende 4 litros, como mostra o rótulo. Boa escolha para as peças da família ficarem com um cheirinho agradável."
+ },
+ {
+  "id": 27,
+  "code": "54",
+  "name": "Aromatizante amadeirado 500 ml",
+  "img": 1234167,
+  "costPriceCents": 1250,
+  "salePriceCents": 1690,
+  "stock": 2,
+  "description": "Para deixar a casa com cheirinho bom no dia a dia, é só borrifar este aromatizante amadeirado de 500 ml nos ambientes. Vai bem na sala, no quarto, no banheiro e na loja, ajudando a perfumar o espaço depois da limpeza ou quando receber visita."
+ },
+ {
+  "id": 28,
+  "code": "53",
+  "name": "Aromatizante algodão 500 ml",
+  "img": 1234158,
+  "costPriceCents": 1250,
+  "salePriceCents": 1690,
+  "stock": 4,
+  "description": "Aromatizante de ambientes em spray para perfumar a casa com cheirinho de algodão e deixar o lugar mais agradável. É só borrifar na sala, no quarto, no banheiro ou onde quiser renovar o ar. Vem com 500 ml, prático para ter sempre à mão depois da limpeza ou antes de receber visita."
+ },
+ {
+  "id": 29,
+  "code": "52",
+  "name": "Amaciante Premium encapsulado 2 litros",
+  "img": 1234147,
+  "costPriceCents": 720,
+  "salePriceCents": 990,
+  "stock": 2,
+  "description": "Para deixar suas roupas macias e perfumadas na lavagem do dia a dia, essa opção premium encapsulada, na versão azul tradicional, vem com 2 litros. Use no enxágue de toalhas, lençóis e peças da família para um toque mais gostoso e cheirinho bom depois de secar. Passe aqui na Lider Vendas e garanta o seu!"
+ },
+ {
+  "id": 30,
+  "code": "51",
+  "name": "Agua p/lençóis flor e cereja",
+  "img": 1233981,
+  "costPriceCents": 1990,
+  "salePriceCents": 2590,
+  "stock": 3,
+  "description": "Borrife nos lençóis, fronhas e demais roupas de cama para deixar tudo perfumado com o cheirinho de flor e cereja. É bem prático para o dia a dia, na hora de arrumar a cama ou um pouquinho antes de deitar. Assim, o quarto ganha uma sensação gostosa de frescor e cuidado, sem complicação."
+ },
+ {
+  "id": 31,
+  "code": "45",
+  "name": "Agua p/lençóis bamboo 500 ml",
+  "img": 1233969,
+  "costPriceCents": 1990,
+  "salePriceCents": 2590,
+  "stock": 1,
+  "description": "Ideal para borrifar nos lençóis e na roupa de cama e deixar um cheirinho fresco de bamboo no quarto. Vem em frasco spray de 500 ml, prático para usar no dia a dia e renovar a sensação de cama limpa. Passe na loja e garanta o seu para deixar a hora de dormir mais gostosa."
+ },
+ {
+  "id": 32,
+  "code": "49",
+  "name": "Preteador de painel e pneu 500 ml",
+  "img": 1233962,
+  "costPriceCents": 850,
+  "salePriceCents": 1190,
+  "stock": 2,
+  "description": "Quer deixar o carro com aspecto mais cuidado? Este preteador serve para dar brilho e realçar o preto do painel e dos pneus, renovando o visual por dentro e por fora. A embalagem de 500 ml é prática para usar em casa, seguindo as indicações do rótulo."
+ },
+ {
+  "id": 33,
+  "code": "47",
+  "name": "Lava roupa quimiplus c/peróxido 2 litros",
+  "img": 1233948,
+  "costPriceCents": 990,
+  "salePriceCents": 1290,
+  "stock": 8,
+  "description": "Lava-roupas líquido para a lavagem do dia a dia, na máquina ou no tanque, ajudando na limpeza das peças de toda a família. Vem em embalagem de 2 litros, com peróxido, prático para deixar na lavanderia e usar na rotina de casa."
+ },
+ {
+  "id": 34,
+  "code": "46",
+  "name": "Sabonete Líquido perfumado vinolia 2 litros",
+  "img": 1233941,
+  "costPriceCents": 1050,
+  "salePriceCents": 1390,
+  "stock": 6,
+  "description": "Ideal para lavar as mãos no dia a dia, limpa e deixa um perfume agradável de Vinólia. A garrafa de 2 litros é prática para repor a saboneteira do banheiro ou do lavabo em casa ou no trabalho. Uma opção simples para manter as mãos limpas e cheirosas sempre que precisar."
+ },
+ {
+  "id": 35,
+  "code": "44",
+  "name": "Detergente neutro 2 litros",
+  "img": 1233933,
+  "costPriceCents": 700,
+  "salePriceCents": 990,
+  "stock": 3,
+  "description": "Para lavar a louça do dia a dia, ele ajuda a limpar pratos, copos, talheres e panelas na pia da cozinha. É neutro e vem em embalagem de 2 litros, prática para deixar à mão e usar sempre que precisar. Passe aqui e garanta o seu para facilitar a limpeza da casa."
+ },
+ {
+  "id": 36,
+  "code": "43",
+  "name": "Detergente automotivo c/Cera 2 litros",
+  "img": 1233928,
+  "costPriceCents": 900,
+  "salePriceCents": 1290,
+  "stock": 0,
+  "description": "Ideal para lavar o carro em casa, ele limpa a lataria e, por ter cera, ajuda a deixar um brilho bonito depois da lavagem. Vem em embalagem de 2 litros, prática para você cuidar do seu veículo com mais facilidade no dia a dia."
+ },
+ {
+  "id": 37,
+  "code": "42",
+  "name": "Álcool perfumado flores 5 litros",
+  "img": 1233918,
+  "costPriceCents": 1690,
+  "salePriceCents": 2190,
+  "stock": 1,
+  "description": "Ideal para a limpeza do dia a dia, ajuda a limpar pisos e superfícies laváveis deixando um cheirinho de flores no ambiente. O galão de 5 litros é prático para quem usa com frequência em casa ou no comércio. Passe e deixe a casa limpa e perfumada."
+ },
+ {
+  "id": 38,
+  "code": "41",
+  "name": "Álcool perfumado rosas 5 litros",
+  "img": 1233911,
+  "costPriceCents": 1690,
+  "salePriceCents": 2190,
+  "stock": 1,
+  "description": "Serve para ajudar na limpeza do dia a dia em pisos e superfícies, deixando a casa perfumada com fragrância de rosas. O galão de 5 litros é uma opção prática para quem faz limpeza com frequência e quer manter o ambiente cheiroso."
+ },
+ {
+  "id": 39,
+  "code": "40",
+  "name": "Álcool perfumado lavanda c/hortelã 5 litros",
+  "img": 1233896,
+  "costPriceCents": 1690,
+  "salePriceCents": 2190,
+  "stock": 1,
+  "description": "Ideal para limpar pisos, bancadas e outras superfícies do dia a dia, deixando o ambiente com cheirinho gostoso de lavanda com hortelã. O galão de 5 litros é prático para ter em casa e usar na rotina, mantendo tudo limpo e perfumado sem complicação."
+ },
+ {
+  "id": 40,
+  "code": "39",
+  "name": "Desengordurante quimi-90-5 litros",
+  "img": 1233885,
+  "costPriceCents": 1999,
+  "salePriceCents": 2790,
+  "stock": 0,
+  "description": "Para facilitar a faxina, ele ajuda a soltar a gordura de superfícies da cozinha e de outras áreas engorduradas, deixando a limpeza mais prática. É 3 em 1 e vem em galão de 5 litros, bom para ter sempre à mão. Siga as instruções do rótulo antes de usar."
+ },
+ {
+  "id": 41,
+  "code": "38",
+  "name": "Amaciante clean branco 5 litros",
+  "img": 1233867,
+  "costPriceCents": 1325,
+  "salePriceCents": 1790,
+  "stock": 3,
+  "description": "Serve para amaciar e perfumar suas roupas no enxágue, tanto na máquina quanto no tanque. É a versão Sedução, de 5 litros e perfume intenso, prática para quem lava roupa com frequência em casa. Leve para deixar as peças com toque macio e cheirinho agradável."
+ },
+ {
+  "id": 42,
+  "code": "36",
+  "name": "Quimiox oxigênio ativo 5 litros",
+  "img": 1233861,
+  "costPriceCents": 1999,
+  "salePriceCents": 2690,
+  "stock": 23,
+  "description": "Limpador multiuso com oxigênio ativo e sem cloro, em galão de 5 litros para a limpeza do dia a dia. Serve para usar em pisos e outras superfícies laváveis da casa, ajudando a limpar a sujeira e deixar o ambiente mais agradável. Uma opção prática para quem quer cuidar da casa com um produto só."
+ },
+ {
+  "id": 43,
+  "code": "35",
+  "name": "Amaciante lavanda óleo essência 2 litros",
+  "img": 1233851,
+  "costPriceCents": 850,
+  "salePriceCents": 1190,
+  "stock": 5,
+  "description": "Ideal para o enxágue das roupas do dia a dia, ele amacia as peças e deixa o perfume da essência de lavanda depois da lavagem. A garrafa de 2 litros é prática para a rotina da casa, seja em toalhas, lençóis ou roupas da família toda. Passe aqui e garanta o seu para a próxima lavagem."
+ },
+ {
+  "id": 44,
+  "code": "34",
+  "name": "Percarbonato de sódio 1 kg",
+  "img": 1233793,
+  "costPriceCents": 1990,
+  "salePriceCents": 2590,
+  "stock": 5,
+  "description": "Ótimo aliado para reforçar a limpeza das roupas, principalmente peças brancas e claras, no dia a dia. Use junto com o sabão na máquina ou no molho para deixar as roupas com aparência mais limpa e bem cuidada. Pacote de 1 kg, prático para ter em casa; siga as instruções do rótulo."
+ },
+ {
+  "id": 45,
+  "code": "33",
+  "name": "Amaciante lavanda c/óleo essencial 5 litros",
+  "img": 1233782,
+  "costPriceCents": 1699,
+  "salePriceCents": 2290,
+  "stock": 3,
+  "description": "Ideal para deixar suas roupas macias e com aquele perfume gostoso de lavanda depois da lavagem. Use na máquina ou no tanque, no enxágue das peças do dia a dia, e aproveite a embalagem de 5 litros com óleo essencial para cuidar bem da roupa da casa toda."
+ },
+ {
+  "id": 46,
+  "code": "32",
+  "name": "Desinfetante citrus 2 litros",
+  "img": 1233767,
+  "costPriceCents": 599,
+  "salePriceCents": 890,
+  "stock": 4,
+  "description": "Ideal para a limpeza do dia a dia de pisos e superfícies laváveis da casa, deixando o ambiente com cheirinho cítrico refrescante. A embalagem de 2 litros é prática para usar na rotina do banheiro, da cozinha e da área de serviço, perfumando enquanto limpa."
+ },
+ {
+  "id": 47,
+  "code": "31",
+  "name": "Desengordurante quimi -90 -1 litro",
+  "img": 1233759,
+  "costPriceCents": 1190,
+  "salePriceCents": 1590,
+  "stock": 3,
+  "description": "Na hora de limpar a cozinha, ele ajuda a soltar a gordura do fogão, das bancadas e de outras superfícies do dia a dia. Vem em frasco de 1 litro com borrifador, bem prático para aplicar onde você precisa. Como é desengordurante, siga as instruções do rótulo antes de usar."
+ },
+ {
+  "id": 48,
+  "code": "30",
+  "name": "Sabão Líquido herbal glicerinado 2 litros",
+  "img": 1233711,
+  "costPriceCents": 950,
+  "salePriceCents": 1290,
+  "stock": 5,
+  "description": "Para lavar as roupas do dia a dia, ajudando a limpar as peças e deixar um perfume herbal agradável depois da lavagem. Por ser líquido e glicerinado, é prático de usar na lavanderia e a embalagem de 2 litros atende bem a rotina da casa. Uma opção simples para manter a roupa da família limpa e cheirosa, sem complicação."
+ },
+ {
+  "id": 49,
+  "code": "29",
+  "name": "Sabão Líquido de coco 2 litros",
+  "img": 1233706,
+  "costPriceCents": 950,
+  "salePriceCents": 1290,
+  "stock": 5,
+  "description": "Para lavar roupas no dia a dia, ajuda a limpar as peças e deixa um cheirinho de coco. A embalagem de 2 litros é prática para guardar na lavanderia e usar sempre que precisar. Passe aqui na Lider Vendas e leve o seu para facilitar a rotina!"
+ },
+ {
+  "id": 50,
+  "code": "28",
+  "name": "Sabão Líquido 2 litros azul",
+  "img": 1233701,
+  "costPriceCents": 950,
+  "salePriceCents": 1290,
+  "stock": 1,
+  "description": "Pra lavar as roupas do dia a dia, esse sabão líquido azul da Quimiprol ajuda na limpeza das peças e deixa tudo pronto pra usar de novo. Vem na garrafa de 2 litros, prática pra guardar na lavanderia e usar na rotina da casa. É uma opção simples pra manter suas roupas limpas sem complicação."
+ },
+ {
+  "id": 51,
+  "code": "27",
+  "name": "Limpa vidros 1 litro",
+  "img": 1233691,
+  "costPriceCents": 1150,
+  "salePriceCents": 1590,
+  "stock": 4,
+  "description": "Ideal para deixar vidros, espelhos e janelas limpos e com brilho no dia a dia, em casa ou no carro. Vem em frasco de 1 litro com borrifador, prático para aplicar e passar um pano seco logo em seguida. É uma ajuda simples para manter tudo transparente e bem cuidado."
+ },
+ {
+  "id": 52,
+  "code": "26",
+  "name": "Detergente limão 2 litros",
+  "img": 1233581,
+  "costPriceCents": 700,
+  "salePriceCents": 990,
+  "stock": 4,
+  "description": "Ideal para lavar louças no dia a dia, ajuda a limpar pratos, copos, panelas e talheres na pia da cozinha. Tem fragrância de limão e embalagem de 2 litros, prática para quem usa bastante e quer manter a louça limpa e cheirosa."
+ },
+ {
+  "id": 53,
+  "code": "25",
+  "name": "Desinfetante Pinho 2 litros",
+  "img": 1233569,
+  "costPriceCents": 599,
+  "salePriceCents": 890,
+  "stock": 2,
+  "description": "Serve para desinfetar e perfumar pisos, banheiro e outras áreas da casa na limpeza do dia a dia, deixando aquele cheirinho de pinho. A garrafa de 2 litros é prática para ter sempre à mão na rotina da casa. Passe na loja e garanta o seu!"
+ },
+ {
+  "id": 54,
+  "code": "24",
+  "name": "Desinfetante lavanda 2 litros",
+  "img": 1233553,
+  "costPriceCents": 599,
+  "salePriceCents": 890,
+  "stock": 3,
+  "description": "Quer deixar a casa limpa e com um cheirinho gostoso de lavanda? Use na limpeza e higienização de pisos e outras superfícies, para perfumar o ambiente no dia a dia. A embalagem de 2 litros é prática para quem usa com frequência e gosta de ter o produto em casa."
+ },
+ {
+  "id": 55,
+  "code": "23",
+  "name": "Desinfetante Eucalipto 2 litros",
+  "img": 1233539,
+  "costPriceCents": 599,
+  "salePriceCents": 890,
+  "stock": 4,
+  "description": "Perfeito para a limpeza do dia a dia, ajuda a limpar e desinfetar pisos, banheiros e outras superfícies laváveis, deixando um agradável cheiro de eucalipto. A embalagem de 2 litros é prática para quem usa sempre em casa ou no comércio e quer manter o ambiente cheiroso e com sensação de frescor."
+ },
+ {
+  "id": 56,
+  "code": "22",
+  "name": "Desinfetante citronela 2 litros",
+  "img": 1233533,
+  "costPriceCents": 599,
+  "salePriceCents": 890,
+  "stock": 2,
+  "description": "Boa opção para a limpeza do dia a dia, ajuda a deixar pisos e superfícies laváveis limpos e com cheirinho de citronela. Vem em embalagem de 2 litros, prática para cuidar da casa e deixar os ambientes perfumados."
+ },
+ {
+  "id": 57,
+  "code": "21",
+  "name": "Bicabornato+álcool multiuso 1 litro",
+  "img": 1233514,
+  "costPriceCents": 1190,
+  "salePriceCents": 1590,
+  "stock": 4,
+  "description": "Multiuso com bicarbonato e álcool em garrafa de 1 litro com borrifador, prático para a limpeza do dia a dia. Pode usar na cozinha, no banheiro e em móveis para ajudar a remover a sujeira das superfícies. É só borrifar, passar um pano e deixar o ambiente limpo e bem cuidado."
+ },
+ {
+  "id": 58,
+  "code": "20",
+  "name": "Detergente neutro 5 litros",
+  "img": 1233493,
+  "costPriceCents": 1460,
+  "salePriceCents": 1990,
+  "stock": 2,
+  "description": "Pra facilitar a lavagem dos pratos, copos, talheres e panelas no dia a dia da cozinha. É detergente neutro, feito para limpar a louça e deixar tudo pronto para usar de novo. O galão de 5 litros é prático para ter sempre à mão em casa."
+ },
+ {
+  "id": 59,
+  "code": "19",
+  "name": "Sabão Líquido coco 5 litros",
+  "img": 1233478,
+  "costPriceCents": 1899,
+  "salePriceCents": 2490,
+  "stock": 1,
+  "description": "Ideal para lavar roupas no dia a dia, ajuda a limpar as peças e deixar um cheirinho de coco depois da lavagem. A embalagem de 5 litros é prática para ter em casa, para quem lava com frequência e quer mais praticidade na hora de cuidar das roupas da família."
+ },
+ {
+  "id": 60,
+  "code": "18",
+  "name": "Sabão Líquido herbal glicerinado 5 litros",
+  "img": 1233470,
+  "costPriceCents": 1899,
+  "salePriceCents": 2490,
+  "stock": 2,
+  "description": "Ideal para lavar as roupas do dia a dia, ele ajuda a limpar as peças e deixa um perfume herbal agradável depois da lavagem. A versão glicerinada vem em galão de 5 litros, prático para ter em casa e usar na lavanderia sempre que precisar."
+ },
+ {
+  "id": 61,
+  "code": "17",
+  "name": "Sabão Líquido Azul 5 litros",
+  "img": 1233454,
+  "costPriceCents": 1899,
+  "salePriceCents": 2490,
+  "stock": 2,
+  "description": "Sabão líquido para lavar as roupas do dia a dia, nas peças brancas e coloridas, ajudando a deixar tudo limpo e bem cuidado. A embalagem de 5 litros é prática para quem lava roupa com frequência e quer ter o produto sempre à mão na lavanderia. Uma escolha simples para a rotina da casa."
+ },
+ {
+  "id": 62,
+  "code": "13",
+  "name": "Amaciante rosa 2 litros",
+  "img": 1233386,
+  "costPriceCents": 650,
+  "salePriceCents": 890,
+  "stock": 5,
+  "description": "Pra deixar as roupas macias e perfumadas depois da lavagem, do jeito que a gente gosta. Use na máquina ou no tanque, na etapa do enxágue, nas peças do dia a dia de toda a família. É a versão rosa, em embalagem de 2 litros, prática pra ter sempre em casa."
+ },
+ {
+  "id": 63,
+  "code": "16",
+  "name": "Neutralizador de odores mentol 2 litros",
+  "img": 1206513,
+  "costPriceCents": 850,
+  "salePriceCents": 1190,
+  "stock": 0,
+  "description": "Ideal para ajudar a neutralizar odores desagradáveis e deixar sua casa com um cheirinho fresco de mentol. Use no dia a dia em ambientes como banheiro, cozinha e área dos pets, sempre que quiser renovar o ar do lugar. Vem em embalagem de 2 litros, prática para ter sempre em casa."
+ },
+ {
+  "id": 64,
+  "code": "15",
+  "name": "Aromatizante limão siciliano 500 ml",
+  "img": 1198850,
+  "costPriceCents": 1250,
+  "salePriceCents": 1690,
+  "stock": 2,
+  "description": "Ideal para deixar o ambiente com cheiro agradável de limão siciliano no dia a dia. É só borrifar na sala, no quarto, no banheiro ou no escritório para perfumar e trazer sensação de frescor. Vem em frasco spray de 500 ml, prático para usar quando quiser renovar o perfume do lugar."
+ },
+ {
+  "id": 65,
+  "code": "14",
+  "name": "Amaciante rosa 5 litros",
+  "img": 1198832,
+  "costPriceCents": 1325,
+  "salePriceCents": 1790,
+  "stock": 3,
+  "description": "Para usar no enxágue da roupa, ele ajuda a deixar as peças mais macias e perfumadas para o dia a dia. Na versão rosa, com toque de ternura, deixa um cheirinho agradável nas roupas da família. A embalagem de 5 litros é prática para a lavanderia, passe aqui e garanta a sua!"
+ },
+ {
+  "id": 66,
+  "code": "12",
+  "name": "Amaciante concentrado romance 1 litro",
+  "img": 1198792,
+  "costPriceCents": 1090,
+  "salePriceCents": 1490,
+  "stock": 4,
+  "description": "Para deixar suas roupas macias e perfumadas no enxágue, com a fragrância Romance. É o amaciante concentrado Bem Me Quer, da Quimiprol, em garrafa de 1 litro, prático para cuidar das peças do dia a dia, seja na máquina ou no tanque."
+ },
+ {
+  "id": 67,
+  "code": "11",
+  "name": "Amaciante concentrado intenso 1 litro",
+  "img": 1198768,
+  "costPriceCents": 1090,
+  "salePriceCents": 1490,
+  "stock": 3,
+  "description": "Para deixar suas roupas macias e com perfume agradável, use este amaciante concentrado intenso Bem Me Quer na lavagem do dia a dia. Ele ajuda a cuidar das peças da família, deixando o toque mais macio depois de lavar. Vem em embalagem de 1 litro, prática para ter sempre à mão na lavanderia."
+ },
+ {
+  "id": 68,
+  "code": "10",
+  "name": "Amaciante branco 2 litros",
+  "img": 1189815,
+  "costPriceCents": 650,
+  "salePriceCents": 890,
+  "stock": 5,
+  "description": "Para deixar suas roupas macias e com toque agradável depois da lavagem, esse amaciante Clean branco de 2 litros é uma boa opção para o dia a dia. Use em peças de uso diário, toalhas e lençóis para ter mais conforto na hora de vestir e usar. Passe aqui na Lider Vendas e garanta o seu!"
+ },
+ {
+  "id": 69,
+  "code": "9",
+  "name": "Amaciante Azul 5 litros",
+  "img": 1189789,
+  "costPriceCents": 1325,
+  "salePriceCents": 1790,
+  "stock": 0,
+  "description": "Ideal para deixar suas roupas mais macias e perfumadas depois da lavagem, no dia a dia da casa. Use na máquina ou no tanque, nas peças do uso diário, para dar aquele toque de maciez e perfume que a gente gosta. Vem em galão de 5 litros, prático para quem lava roupa com frequência."
+ },
+ {
+  "id": 70,
+  "code": "8",
+  "name": "Amaciante Azul 2 litros",
+  "img": 1189771,
+  "costPriceCents": 650,
+  "salePriceCents": 890,
+  "stock": 4,
+  "description": "Ideal para deixar suas roupas macias e com perfume agradável depois da lavagem. Use na máquina ou no tanque, no enxágue, para tecidos do dia a dia ficarem mais gostosos de vestir e de usar em casa. Garrafa de 2 litros, prática para quem lava roupa com frequência."
+ },
+ {
+  "id": 71,
+  "code": "7",
+  "name": "Amaciante Amarelo 5 litros",
+  "img": 1189746,
+  "costPriceCents": 1325,
+  "salePriceCents": 1790,
+  "stock": 3,
+  "description": "Para amaciar e perfumar as roupas da família, use na lavagem na máquina ou no tanque, do jeitinho que você já faz em casa. O galão de 5 litros é bem prático para a rotina e ajuda a deixar as peças macias e com cheirinho agradável. Passa aqui e leva o seu!"
+ },
+ {
+  "id": 72,
+  "code": "6",
+  "name": "Amaciante Amarelo 2 litros",
+  "img": 1189729,
+  "costPriceCents": 650,
+  "salePriceCents": 890,
+  "stock": 3,
+  "description": "Para deixar suas roupas mais macias e com cheirinho gostoso depois da lavagem. É só usar no enxágue, na máquina ou no tanque, do jeitinho que você já faz em casa. Garrafa de 2 litros, prática para o dia a dia da família."
+ },
+ {
+  "id": 73,
+  "code": "5",
+  "name": "Agua Sanitária perfumada 5 litros",
+  "img": 1189661,
+  "costPriceCents": 1340,
+  "salePriceCents": 1790,
+  "stock": 0,
+  "description": "Serve para a limpeza da casa e para o cuidado com as roupas, ajudando a alvejar as peças e deixando um perfume agradável. Com cloro ativo, vem em galão de 5 litros, prático para a rotina de limpeza. Use com cuidado e siga as instruções do rótulo."
+ },
+ {
+  "id": 74,
+  "code": "4",
+  "name": "Agua Sanitária 5 litros",
+  "img": 1189626,
+  "costPriceCents": 830,
+  "salePriceCents": 1090,
+  "stock": 17,
+  "description": "Ideal para a limpeza pesada do dia a dia, ajuda a limpar banheiros, cozinhas, quintais e outras áreas laváveis da casa. Vem em galão de 5 litros, para uso geral e com cloro ativo, prático para manter em casa. Use com cuidado e siga as instruções do rótulo."
+ },
+ {
+  "id": 75,
+  "code": "3",
+  "name": "Agua Sanitária 2 litros",
+  "img": 1189567,
+  "costPriceCents": 410,
+  "salePriceCents": 590,
+  "stock": 39,
+  "description": "Boa opção para a limpeza pesada da casa, em pisos, banheiro e áreas externas, ajudando a deixar os ambientes mais limpos no dia a dia. Vem em embalagem de 2 litros, prática para quem usa com frequência nas tarefas de limpeza. Por ser um produto forte, siga sempre as instruções do rótulo."
+ },
+ {
+  "id": 76,
+  "code": "2",
+  "name": "Alvejante s/cloro 5 litros",
+  "img": 1188923,
+  "costPriceCents": 1550,
+  "salePriceCents": 2090,
+  "stock": 2,
+  "description": "Para reforçar a lavagem das roupas no dia a dia e ajudar a deixar as peças mais limpas e bem cuidadas. É uma opção sem cloro, em embalagem de 5 litros, prática para usar na máquina ou no tanque. Siga as instruções do rótulo para usar do jeito certo."
+ },
+ {
+  "id": 77,
+  "code": "1",
+  "name": "Alvejante s/cloro 2 litros",
+  "img": 1188878,
+  "costPriceCents": 780,
+  "salePriceCents": 1090,
+  "stock": 1,
+  "description": "Para ajudar na lavagem das roupas, reforçando a limpeza das peças no dia a dia e deixando um perfume floral de lavanda. A embalagem de 2 litros, sem cloro, é prática para usar na máquina ou no tanque. Boa escolha para cuidar das roupas da casa com mais praticidade."
+ }
+]
