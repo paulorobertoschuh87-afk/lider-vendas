@@ -176,6 +176,27 @@ const server = http.createServer(async (req, res) => {
         const rows = await db.all('SELECT * FROM products ORDER BY sort_order, id');
         return sendJson(res, 200, { products: rows.map(productAdmin) });
       }
+      if (p === '/api/admin/products' && req.method === 'POST') {
+        const body = await readBody(req);
+        const name = typeof body.name === 'string' ? body.name.trim() : '';
+        if (!name) return sendJson(res, 400, { error: 'Informe o nome do produto.' });
+        const maxRow = await db.get('SELECT COALESCE(MAX(id),0) AS max_id, COALESCE(MAX(sort_order),0) AS max_sort FROM products');
+        const newId = Number(maxRow.max_id) + 1;
+        await db.run(
+          'INSERT INTO products (id, code, name, img, cost_price_cents, sale_price_cents, stock, description, sort_order) VALUES (?,?,?,?,?,?,?,?,?)',
+          newId,
+          typeof body.code === 'string' && body.code.trim() ? body.code.trim() : null,
+          name,
+          Number.isFinite(body.img) ? Math.round(body.img) : null,
+          Number.isFinite(body.costPriceCents) ? Math.max(0, Math.round(body.costPriceCents)) : 0,
+          Number.isFinite(body.salePriceCents) ? Math.max(0, Math.round(body.salePriceCents)) : 0,
+          Number.isFinite(body.stock) ? Math.max(0, Math.round(body.stock)) : 0,
+          typeof body.description === 'string' ? body.description : '',
+          Number(maxRow.max_sort) + 1
+        );
+        const created = await db.get('SELECT * FROM products WHERE id = ?', newId);
+        return sendJson(res, 201, { product: productAdmin(created) });
+      }
       const mUpdate = p.match(/^\/api\/admin\/products\/(\d+)$/);
       if (mUpdate && req.method === 'PUT') {
         const body = await readBody(req);
