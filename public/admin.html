@@ -187,6 +187,24 @@ footer p{margin:2px 0}
       <div id="salesList"></div>
     </section>
 
+    <section class="card">
+      <h2>Cadastrar produto novo</h2>
+      <label for="newName">Nome do produto</label>
+      <input id="newName" type="text" placeholder="Ex.: Multi Uso Laranja 5L" />
+      <label for="newCost">Preço de custo (R$)</label>
+      <input id="newCost" type="text" inputmode="decimal" placeholder="0,00" />
+      <label for="newSale">Preço de venda (R$)</label>
+      <input id="newSale" type="text" inputmode="decimal" placeholder="0,00" />
+      <label for="newStock">Estoque (unidades)</label>
+      <input id="newStock" type="number" inputmode="numeric" min="0" value="0" />
+      <label for="newPhoto">Foto (usar a foto de um produto parecido)</label>
+      <select id="newPhoto"></select>
+      <label for="newDesc">Descrição — para que serve</label>
+      <textarea id="newDesc" rows="3"></textarea>
+      <button class="btn" id="newBtn" type="button">Cadastrar produto novo</button>
+      <div class="msg" id="newMsg" role="status"></div>
+    </section>
+
     <div class="toolbar">
       <label class="search">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
@@ -294,6 +312,10 @@ function renderSaleOptions(){
   var sel = document.getElementById("saleProduct");
   sel.innerHTML = products.map(function(p){
     return '<option value="'+p.id+'">'+esc(p.name)+" — "+fmt(p.salePriceCents)+" (estoque "+p.stock+")</option>";
+  }).join("");
+  var photo = document.getElementById("newPhoto");
+  if (photo) photo.innerHTML = products.map(function(p){
+    return '<option value="'+(p.img||"")+'">Foto de: '+esc(p.name)+"</option>";
   }).join("");
 }
 
@@ -439,6 +461,28 @@ document.getElementById("saleBtn").addEventListener("click", async function(){
     products = data.products;
     renderTotals(); renderSaleOptions(); renderProducts(); loadSales();
   } catch (e) { showMsg("saleMsg", e.message, false); }
+});
+document.getElementById("newBtn").addEventListener("click", async function(){
+  try {
+    var name = document.getElementById("newName").value.trim();
+    if (!name) throw new Error("Escreva o nome do produto.");
+    await api("/api/admin/products", { method: "POST", body: JSON.stringify({
+      name: name,
+      costPriceCents: parseMoney(document.getElementById("newCost").value),
+      salePriceCents: parseMoney(document.getElementById("newSale").value),
+      stock: Number(document.getElementById("newStock").value) || 0,
+      img: Number(document.getElementById("newPhoto").value) || null,
+      description: document.getElementById("newDesc").value }) });
+    showMsg("newMsg", "✓ Produto cadastrado! O cliente já vê na loja.", true);
+    document.getElementById("newName").value = "";
+    document.getElementById("newCost").value = "";
+    document.getElementById("newSale").value = "";
+    document.getElementById("newStock").value = "0";
+    document.getElementById("newDesc").value = "";
+    var data = await api("/api/admin/products");
+    products = data.products;
+    renderTotals(); renderSaleOptions(); renderProducts();
+  } catch (e) { showMsg("newMsg", e.message, false); }
 });
 document.getElementById("search").addEventListener("input", renderProducts);
 
