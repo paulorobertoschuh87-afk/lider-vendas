@@ -566,6 +566,7 @@ function renderReport(){
     '<div>Vendas registradas<b>' + list.length + '</b></div>' +
     '<div>Unidades vendidas<b>' + qty + '</b></div>' +
     '<div class="hl">Lucro estimado<b>' + fmt(profit) + '</b></div>' +
+    '<div class="hl">Margem do período<b>' + (total ? (profit/total*100).toFixed(1).replace('.',',') : '0,0') + '%</b></div>' +
     '<div>Ticket médio<b>' + fmt(list.length ? Math.round(total/list.length) : 0) + '</b></div>';
   var top = Object.keys(byProduct).map(function(name){
     return {name:name, qty:byProduct[name].qty, total:byProduct[name].total};
