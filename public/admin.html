@@ -134,6 +134,13 @@ textarea{line-height:1.5;resize:vertical}
 .sale-row .when{color:var(--dim);font-size:.88rem}
 .sale-row button{border:1.5px solid var(--border);background:var(--surface);
   border-radius:999px;padding:10px 16px;font-weight:700;min-height:44px;flex:none}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border:1.5px solid var(--border);background:var(--surface);border-radius:999px;
+  padding:10px 16px;font-weight:700;min-height:44px}
+.chip.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.report-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.report-row:last-child{border-bottom:0}
 footer{margin-top:40px;border-top:1px solid var(--border);padding:16px 0 8px;
   text-align:center;font-size:.92rem;color:var(--dim)}
 footer .fname{font-weight:800;color:var(--text)}
@@ -187,6 +194,20 @@ footer p{margin:2px 0}
       <div id="salesList"></div>
     </section>
 
+
+    <section class="card">
+      <h2>Relatório de vendas</h2>
+      <div class="chips" id="periodChips">
+        <button class="chip" type="button" data-days="0">Hoje</button>
+        <button class="chip" type="button" data-days="7">7 dias</button>
+        <button class="chip" type="button" data-days="30">30 dias</button>
+        <button class="chip on" type="button" data-days="9999">Tudo</button>
+      </div>
+      <div class="totals" id="reportTotals"></div>
+      <h2 style="margin-top:22px">Produtos que mais venderam</h2>
+      <div id="reportTop"></div>
+    </section>
+
     <section class="card">
       <h2>Cadastrar produto novo</h2>
       <label for="newName">Nome do produto</label>
@@ -210,6 +231,23 @@ footer p{margin:2px 0}
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
         <input id="search" type="search" placeholder="Buscar produto…" aria-label="Buscar produto por nome ou código" />
       </label>
+
+      <div class="chips" id="filterChips">
+        <button class="chip on" type="button" data-filter="all">Todos</button>
+        <button class="chip" type="button" data-filter="out">Sem estoque</button>
+        <button class="chip" type="button" data-filter="low">Estoque baixo (até 3)</button>
+        <button class="chip" type="button" data-filter="in">Com estoque</button>
+        <button class="chip" type="button" data-filter="nocost">Sem custo</button>
+        <button class="chip" type="button" data-filter="lowmargin">Margem baixa</button>
+      </div>
+      <label for="sortSel">Ordenar por</label>
+      <select id="sortSel">
+        <option value="name">Nome</option>
+        <option value="stockAsc">Menor estoque primeiro</option>
+        <option value="stockDesc">Maior estoque primeiro</option>
+        <option value="priceDesc">Maior preço</option>
+        <option value="marginAsc">Menor margem</option>
+      </select>
       <p class="result-line" id="resultLine" role="status"></p>
     </div>
     <div class="grid" id="products"></div>
@@ -239,6 +277,9 @@ function parseMoney(v){
 }
 function moneyInput(c){ return (c/100).toFixed(2).replace(".",","); }
 var products = [];
+var sales = [];
+var activeFilter = 'all';
+var reportDays = 9999;
 
 // Mesma regra de fundo temático e categoria da vitrine (index.html).
 function themeOf(name){
@@ -329,8 +370,24 @@ function renderProducts(){
   var q = normalize(document.getElementById("search").value.trim());
   var box = document.getElementById("products");
   var list = products.filter(function(p){
-    return !q || normalize(p.name).indexOf(q) !== -1 ||
-      (p.code && String(p.code).indexOf(q) !== -1);
+    if (q && normalize(p.name).indexOf(q) === -1 &&
+      !(p.code && String(p.code).indexOf(q) !== -1)) return false;
+    if (activeFilter === 'out') return p.stock === 0;
+    if (activeFilter === 'low') return p.stock > 0 && p.stock <= 3;
+    if (activeFilter === 'in') return p.stock > 0;
+    if (activeFilter === 'nocost') return !p.costPriceCents;
+    if (activeFilter === 'lowmargin') return p.salePriceCents > 0 &&
+      (p.salePriceCents - p.costPriceCents) / p.salePriceCents < 0.2;
+    return true;
+  });
+  var sort = document.getElementById('sortSel').value;
+  list = list.slice().sort(function(a,b){
+    if (sort === 'stockAsc') return a.stock - b.stock;
+    if (sort === 'stockDesc') return b.stock - a.stock;
+    if (sort === 'priceDesc') return b.salePriceCents - a.salePriceCents;
+    if (sort === 'marginAsc') return ((a.salePriceCents-a.costPriceCents)/(a.salePriceCents||1)) -
+      ((b.salePriceCents-b.costPriceCents)/(b.salePriceCents||1));
+    return a.name.localeCompare(b.name, 'pt-BR');
   });
   document.getElementById("resultLine").textContent =
     list.length + (list.length === 1 ? " produto" : " produtos");
@@ -413,6 +470,8 @@ function renderProducts(){
 
 async function loadSales(){
   var data = await api("/api/admin/sales");
+  sales = data.sales;
+  renderReport();
   var box = document.getElementById("salesList");
   if (!data.sales.length) { box.innerHTML = "<p>Nenhuma venda registrada ainda.</p>"; return; }
   box.innerHTML = "";
@@ -484,6 +543,57 @@ document.getElementById("newBtn").addEventListener("click", async function(){
     renderTotals(); renderSaleOptions(); renderProducts();
   } catch (e) { showMsg("newMsg", e.message, false); }
 });
+
+function renderReport(){
+  var now = new Date();
+  var start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  if (reportDays === 7) start.setDate(start.getDate() - 6);
+  if (reportDays === 30) start.setDate(start.getDate() - 29);
+  if (reportDays > 9000) start = new Date(0);
+  var list = sales.filter(function(s){ return new Date(s.created_at) >= start; });
+  var total = 0, qty = 0, profit = 0;
+  var byProduct = {};
+  list.forEach(function(s){
+    total += s.total_cents; qty += s.qty;
+    var p = products.filter(function(x){ return x.id === s.product_id; })[0];
+    if (p) profit += (s.unit_price_cents - p.costPriceCents) * s.qty;
+    if (!byProduct[s.product_name]) byProduct[s.product_name] = {qty:0, total:0};
+    byProduct[s.product_name].qty += s.qty;
+    byProduct[s.product_name].total += s.total_cents;
+  });
+  document.getElementById('reportTotals').innerHTML =
+    '<div>Total vendido<b>' + fmt(total) + '</b></div>' +
+    '<div>Vendas registradas<b>' + list.length + '</b></div>' +
+    '<div>Unidades vendidas<b>' + qty + '</b></div>' +
+    '<div class="hl">Lucro estimado<b>' + fmt(profit) + '</b></div>' +
+    '<div>Ticket médio<b>' + fmt(list.length ? Math.round(total/list.length) : 0) + '</b></div>';
+  var top = Object.keys(byProduct).map(function(name){
+    return {name:name, qty:byProduct[name].qty, total:byProduct[name].total};
+  }).sort(function(a,b){ return b.total - a.total; }).slice(0,10);
+  document.getElementById('reportTop').innerHTML = top.length ?
+    top.map(function(t){
+      return '<div class="report-row"><span><b>' + t.qty + 'x</b> ' + esc(t.name) +
+        '</span><b>' + fmt(t.total) + '</b></div>';
+    }).join('') :
+    '<p>Nenhuma venda neste período. Registre a venda acima que ela entra no relatório.</p>';
+}
+document.querySelectorAll('#periodChips .chip').forEach(function(chip){
+  chip.addEventListener('click', function(){
+    document.querySelectorAll('#periodChips .chip').forEach(function(c){ c.classList.remove('on'); });
+    chip.classList.add('on');
+    reportDays = Number(chip.getAttribute('data-days'));
+    renderReport();
+  });
+});
+document.querySelectorAll('#filterChips .chip').forEach(function(chip){
+  chip.addEventListener('click', function(){
+    document.querySelectorAll('#filterChips .chip').forEach(function(c){ c.classList.remove('on'); });
+    chip.classList.add('on');
+    activeFilter = chip.getAttribute('data-filter');
+    renderProducts();
+  });
+});
+document.getElementById('sortSel').addEventListener('change', renderProducts);
 document.getElementById("search").addEventListener("input", renderProducts);
 
 loadPanel().catch(function(){
