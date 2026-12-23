@@ -176,6 +176,13 @@ footer p{margin:2px 0}
   </section>
 
   <main id="panel" hidden>
+    <section class="card" id="ordersCard">
+      <h2>🛒 Pedidos dos clientes</h2>
+      <p style="margin:0 0 10px">Quando o cliente faz o pedido na loja, os produtos já saem do estoque (reserva). Você decide: <b>CONFIRMAR</b> vira venda, <b>CANCELAR</b> devolve tudo ao estoque.</p>
+      <div class="msg" id="ordersMsg" role="status"></div>
+      <div id="ordersList"><p>Carregando pedidos…</p></div>
+    </section>
+
     <section class="card">
       <h2>Resumo do estoque</h2>
       <div class="totals" id="totals"></div>
@@ -331,7 +338,71 @@ async function loadPanel(){
   products = data.products;
   document.getElementById("loginCard").hidden = true;
   document.getElementById("panel").hidden = false;
-  renderTotals(); renderSaleOptions(); renderProducts(); loadSales();
+  renderTotals(); renderSaleOptions(); renderProducts(); loadSales(); loadOrders();
+}
+
+async function loadOrders(){
+  var box = document.getElementById("ordersList");
+  try {
+    var data = await api("/api/admin/orders");
+    var orders = data.orders || [];
+    orders.sort(function(a,b){
+      var pa = a.status === "pendente" ? 0 : 1, pb = b.status === "pendente" ? 0 : 1;
+      return pa - pb || b.id - a.id;
+    });
+    if (!orders.length) { box.innerHTML = "<p>Nenhum pedido ainda. Quando um cliente pedir pela loja, aparece aqui.</p>"; return; }
+    box.innerHTML = "";
+    orders.forEach(function(o){
+      var div = document.createElement("div");
+      var pend = o.status === "pendente";
+      div.style.cssText = "border:2px solid " + (pend ? "#f59e0b" : "#e5e7eb") +
+        ";border-radius:14px;padding:14px;margin:0 0 12px;background:" + (pend ? "#fffbeb" : "#f9fafb");
+      var when = new Date(o.createdAt).toLocaleString("pt-BR");
+      var badge = pend ? "⏳ AGUARDANDO SUA DECISÃO"
+        : (o.status === "confirmado" ? "✅ CONFIRMADO" : "❌ CANCELADO");
+      var itemsHtml = (o.items || []).map(function(it){
+        return "<li>" + it.qty + "x " + esc(it.name) + " — " + fmt(it.qty * it.unitPriceCents) + "</li>";
+      }).join("");
+      div.innerHTML =
+        "<div style='font-size:18px;font-weight:800'>Pedido #" + o.id + " · " + fmt(o.totalCents) + "</div>" +
+        "<div style='margin:2px 0 8px;font-weight:700'>" + badge + " <span style='font-weight:400;color:#6b7280'>· " + when + "</span></div>" +
+        "<ul style='margin:0 0 10px;padding-left:20px'>" + itemsHtml + "</ul>";
+      if (pend) {
+        var row = document.createElement("div");
+        row.style.cssText = "display:flex;gap:10px";
+        var okBtn = document.createElement("button");
+        okBtn.type = "button"; okBtn.textContent = "✅ CONFIRMAR";
+        okBtn.style.cssText = "flex:1;padding:16px;border:0;border-radius:12px;background:#15803d;color:#fff;font-size:17px;font-weight:800;cursor:pointer";
+        var noBtn = document.createElement("button");
+        noBtn.type = "button"; noBtn.textContent = "❌ CANCELAR";
+        noBtn.style.cssText = "flex:1;padding:16px;border:0;border-radius:12px;background:#dc2626;color:#fff;font-size:17px;font-weight:800;cursor:pointer";
+        async function decide(action, btn, doneText){
+          okBtn.disabled = true; noBtn.disabled = true;
+          btn.textContent = "Aguarde…";
+          try {
+            await api("/api/admin/orders/" + o.id + "/" + action, { method: "POST", body: "{}" });
+            showMsg("ordersMsg", doneText, true);
+            await loadPanel();
+          } catch (e) {
+            showMsg("ordersMsg", e.message, false);
+            okBtn.disabled = false; noBtn.disabled = false;
+            okBtn.textContent = "✅ CONFIRMAR"; noBtn.textContent = "❌ CANCELAR";
+          }
+        }
+        okBtn.addEventListener("click", function(){
+          decide("confirm", okBtn, "✓ Pedido #" + o.id + " confirmado! Virou venda no relatório.");
+        });
+        noBtn.addEventListener("click", function(){
+          decide("cancel", noBtn, "✓ Pedido #" + o.id + " cancelado. Os produtos voltaram ao estoque.");
+        });
+        row.appendChild(okBtn); row.appendChild(noBtn);
+        div.appendChild(row);
+      }
+      box.appendChild(div);
+    });
+  } catch (e) {
+    box.innerHTML = "<p>Não consegui carregar os pedidos: " + esc(e.message) + "</p>";
+  }
 }
 
 function renderTotals(){

@@ -683,8 +683,9 @@ function cartHTML(){
       '<input id="custNote" type="text" placeholder="Ex.: entregar no bairro Centro" aria-label="Observação do pedido" value="' + esc(modal.note) + '" /></label>' +
       '<div class="cart-total-row"><span class="lbl">Total do pedido</span>' +
       '<span class="val">' + fmt(t.total) + '</span></div>' +
-      '<a class="wa-send" id="waSend" href="' + waHref + '" target="_blank" rel="noopener">' +
-      ICON_WA + ' Enviar pedido pelo WhatsApp</a>' +
+      '<p id="orderMsg" style="display:none;margin:10px 0;padding:10px;border-radius:10px;background:#fee2e2;color:#991b1b;font-weight:600"></p>' +
+      '<button type="button" class="wa-send" id="waSend" style="width:100%;border:0;cursor:pointer;font:inherit">' +
+      ICON_WA + ' Enviar pedido pelo WhatsApp</button>' +
       '<button type="button" class="clear-cart" id="clearCart">Limpar carrinho</button>';
   }
   return '<div class="overlay" id="overlay">' +
@@ -748,6 +749,50 @@ function renderModal(){
     });
     if (noteInput) noteInput.addEventListener("input", function(){
       modal.note = noteInput.value; refreshWaHref();
+    });
+    var waSend = document.getElementById("waSend");
+    if (waSend) waSend.addEventListener("click", function(){
+      var lines = cartLines(), t = cartTotals();
+      if (!lines.length) return;
+      waSend.disabled = true;
+      waSend.textContent = "Reservando seu pedido...";
+      fetch("/api/orders", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ items: lines.map(function(l){ return { id: l.p.id, qty: l.qty }; }) })
+      }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, d: d }; }); })
+      .then(function(res){
+        if (!res.ok) {
+          var msg = document.getElementById("orderMsg");
+          if (msg) {
+            msg.textContent = "⚠️ " + (res.d.productName
+              ? res.d.productName + " acabou ou não tem essa quantidade (restam " + res.d.stock + "). Ajuste o carrinho e tente de novo."
+              : (res.d.error || "Não deu para reservar o pedido. Tente de novo."));
+            msg.style.display = "block";
+          }
+          waSend.disabled = false;
+          waSend.innerHTML = ICON_WA + " Enviar pedido pelo WhatsApp";
+          loadProducts();
+          return;
+        }
+        var orderLines = ["Olá, Lider Vendas! Quero fazer um pedido:", "Pedido #" + res.d.orderId, ""];
+        lines.forEach(function(l){
+          orderLines.push("• " + l.qty + "x " + l.p.name +
+            (l.p.code ? " (CÓD " + l.p.code + ")" : "") + " — " + fmt(l.p.price * l.qty));
+        });
+        orderLines.push("", "Total: " + fmt(res.d.totalCents / 100));
+        if (modal.name.trim()) orderLines.push("Nome: " + modal.name.trim());
+        if (modal.note.trim()) orderLines.push("Observação: " + modal.note.trim());
+        cart = {}; modal.name = ""; modal.note = "";
+        renderGrid(); renderCartChrome();
+        window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" +
+          encodeURIComponent(orderLines.join("\n")), "_blank");
+        closeModal(); loadProducts();
+      }).catch(function(){
+        var msg = document.getElementById("orderMsg");
+        if (msg) { msg.textContent = "⚠️ Sem conexão para reservar o pedido. Tente de novo."; msg.style.display = "block"; }
+        waSend.disabled = false;
+        waSend.innerHTML = ICON_WA + " Enviar pedido pelo WhatsApp";
+      });
     });
     var clear = document.getElementById("clearCart");
     if (clear) clear.addEventListener("click", function(){
@@ -821,13 +866,16 @@ document.getElementById("resultLine").textContent = "Carregando produtos…";
 renderCartChrome();
 // Produtos vêm da API do próprio app: preço/estoque alterados no painel
 // aparecem aqui na hora, sem republicar a loja.
-fetch("/api/products").then(function(r){ return r.json(); }).then(function(data){
-  PRODUCTS = (data.products || []).map(function(p){
-    return { id:p.id, img:p.img, code:p.code, name:p.name, price:p.salePriceCents,
-             stock:p.stock, avail:p.stock > 0, desc:p.description || "" };
+function loadProducts(){
+  return fetch("/api/products").then(function(r){ return r.json(); }).then(function(data){
+    PRODUCTS = (data.products || []).map(function(p){
+      return { id:p.id, img:p.img, code:p.code, name:p.name, price:p.salePriceCents,
+               stock:p.stock, avail:p.stock > 0, desc:p.description || "" };
+    });
+    renderChips(); renderGrid(); renderCartChrome();
   });
-  renderChips(); renderGrid(); renderCartChrome();
-}).catch(function(){
+}
+loadProducts().catch(function(){
   var g=document.getElementById("grid");
   if(g) g.innerHTML='<p style="padding:24px;text-align:center">Não consegui carregar os produtos agora. Recarregue a página.</p>';
 });
