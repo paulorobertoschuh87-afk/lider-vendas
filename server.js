@@ -74,6 +74,13 @@ async function initDb() {
     total_cents INTEGER NOT NULL,
     created_at TEXT NOT NULL
   )`);
+  await db.run(`CREATE TABLE IF NOT EXISTS orders (
+    id ${USE_PG ? 'SERIAL PRIMARY KEY' : 'INTEGER PRIMARY KEY AUTOINCREMENT'},
+    items TEXT NOT NULL,
+    total_cents INTEGER NOT NULL DEFAULT 0,
+    status TEXT NOT NULL DEFAULT 'pendente',
+    created_at TEXT NOT NULL
+  )`);
   const row = await db.get('SELECT COUNT(*) AS n FROM products');
   if (Number(row.n) === 0) {
     const seed = JSON.parse(fs.readFileSync(path.join(__dirname, 'seed.json'), 'utf8'));
@@ -149,6 +156,45 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/products' && req.method === 'GET') {
       const rows = await db.all('SELECT * FROM products ORDER BY sort_order, id');
       return sendJson(res, 200, { products: rows.map(productPublic) });
+    }
+
+    // Pedido do cliente: reserva (baixa) o estoque na hora; Paulo confirma
+    // (vira venda) ou cancela (estoque volta) no painel.
+    if (p === '/api/orders' && req.method === 'POST') {
+      const body = await readBody(req);
+      const raw = Array.isArray(body.items) ? body.items : [];
+      const wanted = new Map();
+      for (const it of raw) {
+        const id = Number(it && it.id);
+        const qty = Math.round(Number(it && it.qty));
+        if (Number.isFinite(id) && id > 0 && Number.isFinite(qty) && qty > 0) {
+          wanted.set(id, (wanted.get(id) || 0) + qty);
+        }
+      }
+      if (!wanted.size) return sendJson(res, 400, { error: 'Carrinho vazio.' });
+      const items = [];
+      let totalCents = 0;
+      for (const [id, qty] of wanted) {
+        const product = await db.get('SELECT * FROM products WHERE id = ?', id);
+        if (!product) return sendJson(res, 400, { error: 'Produto não encontrado.', productId: id });
+        if (qty > product.stock) {
+          return sendJson(res, 400, {
+            error: 'Estoque insuficiente: ' + product.name + ' (só ' + product.stock + ' un.)',
+            productId: id, productName: product.name, stock: product.stock,
+          });
+        }
+        items.push({ id, name: product.name, qty, unitPriceCents: product.sale_price_cents });
+        totalCents += qty * product.sale_price_cents;
+      }
+      // Tudo conferido: baixa o estoque (reserva) e cria o pedido pendente.
+      for (const it of items) {
+        await db.run('UPDATE products SET stock = stock - ? WHERE id = ? AND stock >= ?', it.qty, it.id, it.qty);
+      }
+      const order = await db.run(
+        'INSERT INTO orders (items, total_cents, status, created_at) VALUES (?, ?, ?, ?) RETURNING *',
+        JSON.stringify(items), totalCents, 'pendente', new Date().toISOString()
+      );
+      return sendJson(res, 201, { orderId: order.id, totalCents });
     }
 
     if (p === '/api/admin/login' && req.method === 'POST') {
@@ -242,6 +288,41 @@ const server = http.createServer(async (req, res) => {
         await db.run('DELETE FROM sales WHERE id = ?', sale.id);
         const updated = await db.get('SELECT * FROM products WHERE id = ?', sale.product_id);
         return sendJson(res, 200, { ok: true, product: updated ? productAdmin(updated) : null });
+      }
+      if (p === '/api/admin/orders' && req.method === 'GET') {
+        const rows = await db.all('SELECT * FROM orders ORDER BY id DESC LIMIT 50');
+        const orders = rows.map((r) => ({
+          id: r.id,
+          items: (() => { try { return JSON.parse(r.items); } catch (e) { return []; } })(),
+          totalCents: r.total_cents, status: r.status, createdAt: r.created_at,
+        }));
+        return sendJson(res, 200, { orders });
+      }
+      const mOrder = p.match(/^\/api\/admin\/orders\/(\d+)\/(confirm|cancel)$/);
+      if (mOrder && req.method === 'POST') {
+        const order = await db.get('SELECT * FROM orders WHERE id = ?', Number(mOrder[1]));
+        if (!order) return sendJson(res, 404, { error: 'Pedido não encontrado.' });
+        if (order.status !== 'pendente') {
+          return sendJson(res, 400, { error: 'Pedido já ' + order.status + '.' });
+        }
+        let items = [];
+        try { items = JSON.parse(order.items); } catch (e) { items = []; }
+        if (mOrder[2] === 'confirm') {
+          // Estoque já foi baixado na reserva; só registra as vendas.
+          for (const it of items) {
+            await db.run(
+              'INSERT INTO sales (product_id, product_name, qty, unit_price_cents, total_cents, created_at) VALUES (?, ?, ?, ?, ?, ?)',
+              it.id, it.name, it.qty, it.unitPriceCents, it.qty * it.unitPriceCents, new Date().toISOString()
+            );
+          }
+          await db.run("UPDATE orders SET status = 'confirmado' WHERE id = ?", order.id);
+          return sendJson(res, 200, { ok: true, status: 'confirmado' });
+        }
+        for (const it of items) {
+          await db.run('UPDATE products SET stock = stock + ? WHERE id = ?', it.qty, it.id);
+        }
+        await db.run("UPDATE orders SET status = 'cancelado' WHERE id = ?", order.id);
+        return sendJson(res, 200, { ok: true, status: 'cancelado' });
       }
       return sendJson(res, 404, { error: 'Rota não encontrada.' });
     }
