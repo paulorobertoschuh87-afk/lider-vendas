@@ -79,8 +79,10 @@ async function initDb() {
     items TEXT NOT NULL,
     total_cents INTEGER NOT NULL DEFAULT 0,
     status TEXT NOT NULL DEFAULT 'pendente',
-    created_at TEXT NOT NULL
+    created_at TEXT NOT NULL,
+    customer_name TEXT NOT NULL DEFAULT ''
   )`);
+  try { await db.run("ALTER TABLE orders ADD COLUMN customer_name TEXT NOT NULL DEFAULT ''"); } catch (e) {}
   const row = await db.get('SELECT COUNT(*) AS n FROM products');
   if (Number(row.n) === 0) {
     const seed = JSON.parse(fs.readFileSync(path.join(__dirname, 'seed.json'), 'utf8'));
@@ -191,8 +193,8 @@ const server = http.createServer(async (req, res) => {
         await db.run('UPDATE products SET stock = stock - ? WHERE id = ? AND stock >= ?', it.qty, it.id, it.qty);
       }
       const order = await db.run(
-        'INSERT INTO orders (items, total_cents, status, created_at) VALUES (?, ?, ?, ?) RETURNING *',
-        JSON.stringify(items), totalCents, 'pendente', new Date().toISOString()
+        'INSERT INTO orders (items, total_cents, status, created_at, customer_name) VALUES (?, ?, ?, ?, ?) RETURNING *',
+        JSON.stringify(items), totalCents, 'pendente', new Date().toISOString(), String(body.customerName || '').slice(0, 80)
       );
       return sendJson(res, 201, { orderId: order.id, totalCents });
     }
@@ -294,7 +296,7 @@ const server = http.createServer(async (req, res) => {
         const orders = rows.map((r) => ({
           id: r.id,
           items: (() => { try { return JSON.parse(r.items); } catch (e) { return []; } })(),
-          totalCents: r.total_cents, status: r.status, createdAt: r.created_at,
+          totalCents: r.total_cents, status: r.status, createdAt: r.created_at, customerName: r.customer_name || '',
         }));
         return sendJson(res, 200, { orders });
       }
