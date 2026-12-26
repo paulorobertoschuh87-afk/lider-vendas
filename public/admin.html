@@ -365,6 +365,7 @@ async function loadOrders(){
       }).join("");
       div.innerHTML =
         "<div style='font-size:18px;font-weight:800'>Pedido #" + o.id + " · " + fmt(o.totalCents) + "</div>" +
+        (o.customerName ? "<div style='font-size:17px;font-weight:800;color:#b45309'>👤 " + esc(o.customerName) + "</div>" : "<div style='color:#6b7280'>👤 Cliente não informou o nome</div>") +
         "<div style='margin:2px 0 8px;font-weight:700'>" + badge + " <span style='font-weight:400;color:#6b7280'>· " + when + "</span></div>" +
         "<ul style='margin:0 0 10px;padding-left:20px'>" + itemsHtml + "</ul>";
       if (pend) {

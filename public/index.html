@@ -677,7 +677,7 @@ function cartHTML(){
     var waHref = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" +
       encodeURIComponent(orderLines.join("\n"));
     body = '<ul class="cart-list">' + items + '</ul>' +
-      '<label class="field"><span>Seu nome (opcional)</span>' +
+      '<label class="field"><span>Seu nome</span>' +
       '<input id="custName" type="text" placeholder="Ex.: Maria" aria-label="Seu nome" value="' + esc(modal.name) + '" /></label>' +
       '<label class="field"><span>Observação (opcional)</span>' +
       '<input id="custNote" type="text" placeholder="Ex.: entregar no bairro Centro" aria-label="Observação do pedido" value="' + esc(modal.note) + '" /></label>' +
@@ -758,7 +758,7 @@ function renderModal(){
       waSend.textContent = "Reservando seu pedido...";
       fetch("/api/orders", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ items: lines.map(function(l){ return { id: l.p.id, qty: l.qty }; }) })
+        body: JSON.stringify({ items: lines.map(function(l){ return { id: l.p.id, qty: l.qty }; }), customerName: modal.name.trim() })
       }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, d: d }; }); })
       .then(function(res){
         if (!res.ok) {
